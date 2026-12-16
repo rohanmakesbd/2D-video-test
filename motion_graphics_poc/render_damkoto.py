@@ -366,9 +366,9 @@ def frames(mode):
     if mode=="hook":
         plan=[("hook",3.6, None)]
     elif mode=="2d":
-        plan=[("problem",3.0, None),("cards",6.0, None),("ask",3.5, None)]
+        plan=[("problem",3.0, None),("cards",6.0, None),("ask",5.0, None)]
     else:
-        plan=[("hook",3.6, CAP_HOOK),("problem",3.0, CAP_PROBLEM),("ai",4.4, CAP_AI),("cards",6.0, CAP_CARDS),("ask",3.5, None)]
+        plan=[("hook",3.6, CAP_HOOK),("problem",3.0, CAP_PROBLEM),("ai",4.4, CAP_AI),("cards",6.0, CAP_CARDS),("ask",5.0, None)]
     for name,dur,cap in plan:
         for i in range(round(FPS*dur)):
             t=i/FPS

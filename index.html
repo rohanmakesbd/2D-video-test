@@ -6,35 +6,43 @@
 </style></head><body><main class="wrap"><div class="label" id="label"></div><div class="player"><video id="v" controls autoplay muted loop playsinline preload="auto">এই ব্রাউজারে MP4 চালানো যাচ্ছে না।</video><button id="sound">🔊 সাউন্ড শুনুন</button></div><div class="hint" id="hint"></div><div id="groups" style="display:flex;flex-direction:column;gap:10px;align-items:center"></div></main>
 <script>
 const v=document.getElementById('v'),label=document.getElementById('label'),hint=document.getElementById('hint'),sound=document.getElementById('sound'),groups=document.getElementById('groups');
-const V='?v=20261216a';
+const V='?v=20261216b';
 const groupsDef=[
- {cap:'নতুন ভিডিও — ‘দাম কত?’',keys:['damkoto','damkoto_hook','damkoto_2d']},
- {cap:'ভয়েস + মিউজিক (১০০ টাকা)',keys:['m1','m2','m3','voice']},
- {cap:'শুধু মিউজিক (ভয়েস নেই)',keys:['o1','o2','o3']},
- {cap:'অন্যান্য',keys:['draft','2d','hook','tts']}
+ {cap:'নতুন — ‘দাম কত?’ · ভয়েস + মিউজিক (২২ সেকেন্ড)',keys:['dm1','dm2','dm3','d_voice']},
+ {cap:'শুধু মিউজিক — দাম কত? (ভয়েস নেই)',keys:['do1','do2','do3']},
+ {cap:'দাম কত? — ড্রাফট / হুক (অডিও নেই)',keys:['damkoto','damkoto_hook','damkoto_2d']},
+ {cap:'আগের প্রজেক্ট — ১০০ টাকা (২১.৪ সেকেন্ড)',keys:['m1','m2','m3','voice']},
+ {cap:'অন্যান্য',keys:['o1','o2','o3','draft','2d','hook','tts']}
 ];
 const versions=[
- {key:'damkoto',btn:'▶ দাম কত? · ২০.৫s',src:'outputs/short_damkoto_draft.mp4',audio:false,label:'‘দাম কত?’ ৩ উত্তর · ড্রাফট ২০.৫ সেকেন্ড · অডিও নেই — নতুন'},
+ {key:'dm1',btn:'১ · আপবিট',src:'outputs/short_damkoto_music1.mp4',audio:true,label:'দাম কত? ১ · আপবিট ১২০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড · -১৪ LUFS'},
+ {key:'dm2',btn:'২ · লো-ফাই',src:'outputs/short_damkoto_music2.mp4',audio:true,label:'দাম কত? ২ · লো-ফাই ৮০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড'},
+ {key:'dm3',btn:'৩ · প্লেফুল',src:'outputs/short_damkoto_music3.mp4',audio:true,label:'দাম কত? ৩ · প্লেফুল ১০৭ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড'},
+ {key:'d_voice',btn:'মিউজিক ছাড়া',src:'outputs/short_damkoto_voice.mp4',audio:true,label:'দাম কত? — ভয়েস আছে, মিউজিক নেই · ২২ সেকেন্ড · -১৪ LUFS'},
+ {key:'do1',btn:'১ · আপবিট',src:'outputs/short_damkoto_music1_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ১ · আপবিট — ভয়েস নেই · -১৬ LUFS'},
+ {key:'do2',btn:'২ · লো-ফাই',src:'outputs/short_damkoto_music2_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ২ · লো-ফাই — ভয়েস নেই'},
+ {key:'do3',btn:'৩ · প্লেফুল',src:'outputs/short_damkoto_music3_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ৩ · প্লেফুল — ভয়েস নেই'},
+ {key:'damkoto',btn:'▶ দাম কত? · ২২s',src:'outputs/short_damkoto_draft.mp4',audio:false,label:'‘দাম কত?’ ড্রাফট · ২২ সেকেন্ড · ভয়েস/মিউজিক ছাড়া (প্রিভিউ)'},
  {key:'damkoto_hook',btn:'হুক · ৩.৬s',src:'outputs/hook_damkoto_2d.mp4',audio:false,label:'হুক · ৩.৬ সেকেন্ড · ‘দাম কত?’'},
- {key:'damkoto_2d',btn:'শুধু 2D',src:'outputs/short_damkoto_2d.mp4',audio:false,label:'শুধু 2D অংশ · সাবটাইটেল ছাড়া'},
- {key:'m1',btn:'১ · আপবিট',src:'outputs/short_100taka_music1.mp4',audio:true,label:'মিউজিক ১ · আপবিট (~১২৭ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
- {key:'m2',btn:'২ · লো-ফাই',src:'outputs/short_100taka_music2.mp4',audio:true,label:'মিউজিক ২ · লো-ফাই (~৯২ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
- {key:'m3',btn:'৩ · প্লেফুল',src:'outputs/short_100taka_music3.mp4',audio:true,label:'মিউজিক ৩ · প্লেফুল মারিম্বা (~১১৫ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
- {key:'voice',btn:'মিউজিক ছাড়া',src:'outputs/short_100taka_voice.mp4',audio:true,label:'ভয়েস আছে, মিউজিক নেই · ২১.৪ সেকেন্ড'},
- {key:'o1',btn:'১ · আপবিট',src:'outputs/short_100taka_music1_only.mp4',audio:true,label:'মিউজিক ১ · আপবিট (~১২৭ BPM) — শুধু মিউজিক, ভয়েস নেই'},
- {key:'o2',btn:'২ · লো-ফাই',src:'outputs/short_100taka_music2_only.mp4',audio:true,label:'মিউজিক ২ · লো-ফাই (~৯২ BPM) — শুধু মিউজিক, ভয়েস নেই'},
- {key:'o3',btn:'৩ · প্লেফুল',src:'outputs/short_100taka_music3_only.mp4',audio:true,label:'মিউজিক ৩ · প্লেফুল মারিম্বা (~১১৫ BPM) — শুধু মিউজিক, ভয়েস নেই'},
- {key:'draft',btn:'ভয়েস ছাড়া',src:'outputs/short_100taka_draft.mp4',audio:false,label:'১০০ টাকা শর্টস · ড্রাফট ২১.৪ সেকেন্ড · অডিও নেই'},
- {key:'2d',btn:'শুধু 2D',src:'outputs/short_100taka_2d.mp4',audio:false,label:'শুধু 2D অংশ ১৮.১ সেকেন্ড · সাবটাইটেল ছাড়া · অডিও নেই'},
- {key:'hook',btn:'নতুন হুক',src:'outputs/hook_100taka_2d.mp4',audio:false,label:'নতুন 2D হুক · ৪.৬ সেকেন্ড · অডিও নেই'},
- {key:'tts',btn:'আগের TTS প্রিভিউ',src:'outputs/short_tts_preview.mp4',audio:true,label:'আগের ১৩ সেকেন্ডের শর্টস · TTS ভয়েস সহ'}
+ {key:'damkoto_2d',btn:'শুধু 2D',src:'outputs/short_damkoto_2d.mp4',audio:false,label:'শুধু 2D অংশ · ১২.৫ সেকেন্ড · অডিও নেই'},
+ {key:'m1',btn:'১ · আপবিট',src:'outputs/short_100taka_music1.mp4',audio:true,label:'১০০ টাকা ১ · আপবিট (~১২৭ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
+ {key:'m2',btn:'২ · লো-ফাই',src:'outputs/short_100taka_music2.mp4',audio:true,label:'১০০ টাকা ২ · লো-ফাই (~৯২ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
+ {key:'m3',btn:'৩ · প্লেফুল',src:'outputs/short_100taka_music3.mp4',audio:true,label:'১০০ টাকা ৩ · প্লেফুল মারিম্বা (~১১৫ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
+ {key:'voice',btn:'মিউজিক ছাড়া',src:'outputs/short_100taka_voice.mp4',audio:true,label:'১০০ টাকা — ভয়েস আছে, মিউজিক নেই · ২১.৪ সেকেন্ড'},
+ {key:'o1',btn:'১ · আপবিট',src:'outputs/short_100taka_music1_only.mp4',audio:true,label:'১০০ টাকা শুধু মিউজিক ১ · আপবিট — ভয়েস নেই'},
+ {key:'o2',btn:'২ · লো-ফাই',src:'outputs/short_100taka_music2_only.mp4',audio:true,label:'১০০ টাকা শুধু মিউজিক ২ · লো-ফাই — ভয়েস নেই'},
+ {key:'o3',btn:'৩ · প্লেফুল',src:'outputs/short_100taka_music3_only.mp4',audio:true,label:'১০০ টাকা শুধু মিউজিক ৩ · প্লেফুল — ভয়েস নেই'},
+ {key:'draft',btn:'ভয়েস ছাড়া',src:'outputs/short_100taka_draft.mp4',audio:false,label:'১০০ টাকা ড্রাফট ২১.৪ সেকেন্ড · অডিও নেই'},
+ {key:'2d',btn:'শুধু 2D',src:'outputs/short_100taka_2d.mp4',audio:false,label:'১০০ টাকা শুধু 2D · ১৮.১ সেকেন্ড · অডিও নেই'},
+ {key:'hook',btn:'নতুন হুক',src:'outputs/hook_100taka_2d.mp4',audio:false,label:'১০০ টাকা নতুন হুক · ৪.৬ সেকেন্ড · অডিও নেই'},
+ {key:'tts',btn:'আগের TTS',src:'outputs/short_tts_preview.mp4',audio:true,label:'আগের ১৩ সেকেন্ডের শর্টস · TTS ভয়েস সহ'}
 ];
 const buttons={};
 let current=versions[0];
 function setSound(on){v.muted=!on;sound.style.display=(on||!current.audio)?'none':'block';}
 function show(x){
  current=x;v.src=x.src+V;label.textContent=x.label;
- hint.textContent=x.audio?'সাউন্ড শুনতে ভিডিওর ওপরের “সাউন্ড শুনুন” বাটনে চাপুন।':'এই ক্লিপে অডিও নেই।';
+ hint.textContent=x.audio?'সাউন্ড শুনতে “সাউন্ড শুনুন” বাটনে চাপুন — মিউজিক নিজে বানানো, কপিরাইট-ফ্রি।':'এই ক্লিপে অডিও নেই।';
  for(const k in buttons)buttons[k].className=k===x.key?'on':'';
  v.load();
  if(x.audio){v.muted=false;v.play().then(()=>setSound(true)).catch(()=>{v.muted=true;v.play().catch(()=>{});setSound(false);});}
@@ -49,10 +57,8 @@ for(const g of groupsDef){
  for(const key of g.keys){const x=versions.find(y=>y.key===key);const b=document.createElement('button');b.textContent=x.btn;b.onclick=()=>show(x);buttons[key]=b;row.appendChild(b);}
  box.appendChild(row);groups.appendChild(box);
 }
-// Show only the clips that exist in outputs/; a group without any clip is hidden.
 Promise.all(versions.map(x=>fetch(x.src,{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok&&buttons[x.key])buttons[x.key].remove();}).catch(()=>{if(buttons[x.key])buttons[x.key].remove();})))
  .then(()=>{for(const g of groups.querySelectorAll('.group')){if(!g.querySelector('button'))g.remove();}
- // auto-select first available
  const first=versions.find(x=>document.body.contains(buttons[x.key]));
  if(first) show(first);
  });
