@@ -75,34 +75,33 @@ HOOK_BADGE = pill_sprite("এক কথায় দাম → হারায�
 PROBLEM_PROD = pill_sprite("চকলেট কেক · ১ কেজি", 40, WHITE, (19,39,59,255), CYAN)
 PROBLEM_BAD_BUB = make_chat_bubble("২৫০ টাকা", is_user=False, size=48)
 PROBLEM_ARROW = pill_sprite("→ চলে গেল", 36, CORAL, (60,20,20,255))
-PROBLEM_GOOD_MASK_TXT = "২৫০ টাকা — ১ কেজি ফ্রেশ ক্রিম\nআজ সকালে বানানো + মিরপুরে ডেলিভারি"
-PROBLEM_STAY = pill_sprite("✓ থেকে গেল", 36, LIME, (14,30,16,255))
+PROBLEM_GOOD_MASK_TXT = "২৫০ টাকা — ১ কেজি চকলেট কেক\nমিরপুরে আজ ডেলিভারি"
+PROBLEM_STAY = pill_sprite("ঠিক আছে, নেব", 36, LIME, (14,30,16,255))
 
 # AI scene — corrected prompt with real data, no hallucination (QA #4)
 AI_LABEL = pill_sprite("AI চ্যাট · সঠিক তথ্য দিয়ে", 38, CYAN, (14,30,46,235), (46,77,91))
+AI_INSTRUCTION = pill_sprite("⚠ দেওয়া তথ্যের বাইরে কিছু লিখবে না", 28, (255,220,100), (45,35,10,255), (120,90,0))
 AI_PROMPT_LINES = [
     "পণ্য: চকলেট কেক (১ কেজি)",
     "দাম: ২৫০ টাকা",
     "ডেলিভারি: মিরপুরে আজ",
     "অফার: ২টা নিলে ফ্রি ডেলিভারি",
 ]
-AI_PROMPT_NOTE = "→ এই তথ্য দিয়েই ৩ উত্তর বানাও, বাইরে কিছু বানাবে না"
 AI_REPLIES = [
-    "১. ভ্যালু: ২৫০ টাকা — ১ কেজি\nআজ সকালে বানানো ফ্রেশ ক্রিম",
+    "১. ভ্যালু: ২৫০ টাকা — ১ কেজি\nমিরপুরে আজ ডেলিভারি",
     "২. অফার: ২৫০ টাকা, ২টা নিলে\nফ্রি ডেলিভারি (মিরপুর)",
-    "৩. প্রশ্ন: কবে লাগবে? ফ্লেভার\nবা সাইজ কনফার্ম করি?",
+    "৩. প্রশ্ন: কবে লাগবে? ডেলিভারির\nতারিখ কনফার্ম করি?",
 ]
-AI_REPLIES_ICON = ["✓", "✓", "✓"]  # simple check, font-safe
 
 # Cards — sequential, safe icons, larger text (QA #5, #6)
-CARD_Y = [320, 650, 980]  # lifted 40px, gap to caption 1450 > 150px
+CARD_Y = [300, 630, 960]  # lifted, gap to caption 1450 > 150px
 CARD_COL = [LIME, CYAN, CORAL]
 CARD_TITLE = ["ভ্যালু", "অফার", "প্রশ্ন"]
 CARD_ICON_TXT = ["৳", "%", "?"]  # font-safe: Taka sign, percent, question
 CARD_BODY = [
-    "দাম + বাস্তব সুবিধা\n(ফ্রেশ / আজ বানানো)",
+    "দাম + পণ্যের বাস্তব সুবিধা\n(১ কেজি / আজ ডেলিভারি)",
     "দাম + সত্য অফার\n(২টায় ফ্রি ডেলিভারি)",
-    "দাম + প্রয়োজন বোঝার\nপ্রশ্ন (কবে/কত পিস)",
+    "দাম + প্রয়োজন বোঝার\nপ্রশ্ন (ডেলিভারি তারিখ)",
 ]
 def draw_card_icon(d, cx, cy, col, txt):
     r=34; d.ellipse((cx-r, cy-r, cx+r, cy+r), fill=col+(255,))
@@ -122,9 +121,9 @@ ASK_Q2 = text_sprite("কমেন্টে ১ / ২ / ৩ লিখুন", 42
 ASK_MEANINGS = text_sprite("১ — ভ্যালু  |  ২ — অফার  |  ৩ — প্রশ্ন", 36, MUTED)[0]
 ASK_PILLS = [pill_sprite(f"{i}", 60, WHITE, col+(255,)) for i,col in zip((1,2,3), (LIME,CYAN,CORAL))]
 
-CAP_HOOK = "কাস্টমার শুধু ‘দাম কত?’ লিখেছে?\nএই ৩ভাবে উত্তর দিন"
+CAP_HOOK = None  # no bottom caption on hook — avoids repetition with big title
 CAP_PROBLEM = "এক কথায় দাম বললে\nদরদাম করেই চলে যায়"
-CAP_AI = "সঠিক তথ্য দিন, AI বানাবে না\nদাম/অফার নিজে বানানো যাবে না"
+CAP_AI = "তথ্য দিন, AI বানাবে না —\nদাম/অফার নিজে বানানো যাবে না"
 CAP_CARDS = "ভ্যালু · অফার · প্রশ্ন\nএকটায় আটকে থাকে"
 # -------- scenes
 def scene_hook(t):
@@ -173,32 +172,31 @@ def scene_problem(t):
         put(img, PROBLEM_STAY, 540, 1155, k3)
     return img
 
+def draw_check(d, x, y, col, s=1.0):
+    # vector checkmark — no font dependency
+    d.line((x-8*s, y, x-2*s, y+7*s), fill=col, width=max(2,int(3*s)))
+    d.line((x-2*s, y+7*s, x+9*s, y-7*s), fill=col, width=max(2,int(3*s)))
+
 def scene_ai(t):
     img=background(t); d=ImageDraw.Draw(img)
-    # panel with safe margin: left 70, right 1010 (was 40/1040) → +30px left, 70px right for Shorts icons
+    # panel with safe margin: left 70, right 1010
     d.rounded_rectangle((70, 280, 1010, 1240), radius=32, fill=(15,25,35,255), outline=CYAN+(255,), width=3)
     put(img, AI_LABEL, 300, 330)
+    # instruction pill — clearly separate input directive (not beside reply)
+    put(img, AI_INSTRUCTION, 540, 375, smooth(clamp01((t-0.08)/0.3)))
     # prompt lines — type quickly, no empty gap
     base_y=420
     for i,line in enumerate(AI_PROMPT_LINES):
-        t0=0.12+i*0.18
+        t0=0.14+i*0.18
         k=clamp01((t-t0)/0.22)
         if k<=0: continue
         bub=make_chat_bubble(line, is_user=True, size=38)
-        x= 980 - bub.width//2  # right aligned inside new panel
+        x= 980 - bub.width//2
         y= base_y + i*76
         x2= x + 70*(1-ease_out(k))
         put(img, bub, x2, y, smooth(k))
-    # note line
-    t_note=0.12+len(AI_PROMPT_LINES)*0.18+0.12
-    if t>t_note:
-        k=smooth(clamp01((t-t_note)/0.25))
-        note=shaped_mask(AI_PROMPT_NOTE, 30)
-        tmp=Image.new("RGBA",(note.width+30, note.height+20),(0,0,0,0))
-        tmp.paste(Image.new("RGBA", note.size, MUTED+(255,)), (15,10), note)
-        put(img, tmp, 540, base_y+len(AI_PROMPT_LINES)*76+30, k)
-    # replies — start ~1.0s after prompt, no large empty (QA 00:07–00:09)
-    reply_start=1.15
+    # replies — start ~1.15s after prompt, no large empty
+    reply_start=1.25
     for i,reply in enumerate(AI_REPLIES):
         t0=reply_start+i*0.38
         k=pop(clamp01((t-t0)/0.28))
@@ -208,76 +206,57 @@ def scene_ai(t):
         y= 760 + i*145
         y2= y + 16*(1-ease_out(k))
         put(img, scaled(bub, k), x, y2)
-        # small check — font-safe dot, not yellow square
+        # vector check — replaces broken square
         if t>t0+0.45:
-            put(img, pill_sprite("✓", 26, LIME, (0,0,0,0)), x+ bub.width//2 + 22, y, smooth((t-t0-0.45)/0.18))
+            a=smooth((t-t0-0.45)/0.18)
+            # draw check at right of bubble
+            cx= x+ bub.width//2 + 22; cy=y
+            # use alpha via temporary layer
+            draw_check(d, cx, cy, LIME+(int(255*a),), s=1.0)
     return img
 
 def scene_cards(t):
     img=background(t); d=ImageDraw.Draw(img)
     for i in range(3):
         y=CARD_Y[i]; col=CARD_COL[i]
-        # sequential: each card starts 0.55s after previous
         t0=i*0.55
         if t < t0: continue
-        # slide + fade
         prog=smooth(clamp01((t - t0)/0.38))
         dx= int((1-ease_out(clamp01((t - t0)/0.38)))*700)
         alpha=prog
-        # card bg with alpha
-        # draw with translated x
-        x1,y1,x2,y2=70+dx, y, 1010+dx, y+280
-        # use layer for alpha? draw directly
+        # card width 75% (~825px) with 100px+ right margin for Shorts UI
+        x1,y1,x2,y2=75+dx, y, 900+dx, y+280
         d.rounded_rectangle((x1, y1, x2, y2), radius=26, fill=PANEL2+(int(255*alpha),), outline=col+(int(255*alpha),), width=3)
         if alpha>0.1:
             draw_card_icon(d, 150+dx, y+70, col, CARD_ICON_TXT[i])
-            # title — larger (+12%)
             mask=shaped_mask(CARD_TITLE[i], 52)
             tmp=Image.new("RGBA",(mask.width+20, mask.height+20),(0,0,0,0))
             tmp.paste(Image.new("RGBA", mask.size, col+(255,)), (10,10), mask)
             img.alpha_composite(tmp, (230+dx, y+28))
-            # body larger
             body_mask=shaped_mask(CARD_BODY[i], 40)
             tmp2=Image.new("RGBA",(body_mask.width+20, body_mask.height+20),(0,0,0,0))
             tmp2.paste(Image.new("RGBA", body_mask.size, WHITE+(255,)), (10,10), body_mask)
             img.alpha_composite(tmp2, (230+dx, y+100))
             badge=pill_sprite(f"{i+1}", 44, WHITE, col+(255,))
-            put(img, badge, 950+dx, y+40, alpha)
-        # glow when active (focus one at a time)
+            put(img, badge, 840+dx, y+40, alpha)
         active_start=0.6+i*0.55; active_end=active_start+0.9
         if active_start < t < active_end:
             glow=0.5+0.5*math.sin(math.tau*t/0.7)
-            d.rounded_rectangle((68+dx, y-2, 1012+dx, y+282), radius=28, outline=col+(int(140+90*glow),), width=4)
-        # hearts after highlight
-        if t> active_end:
-            for n in range(2):
-                u=(t - (active_end+0.1+n*0.25))/1.0
-                if 0<u<1:
-                    hx= 680+dx + n*50; hy= y+190 - 50*u; a=int(200*(1-u))
-                    d.ellipse((hx-7, hy-7, hx+7, hy+7), fill=CORAL+(a,))
+            d.rounded_rectangle((73+dx, y-2, 902+dx, y+282), radius=28, outline=col+(int(140+90*glow),), width=4)
+        # no red dots / hearts — removed
     return img
 
 def scene_ask(t):
-    img=background(t); fx,fd=new_layer()
+    img=background(t)
     bob= math.sin(t*3.0)*10
     put(img, scaled(ASK_Q1, 1+0.04*math.sin(math.tau*t/1.0)), W/2, 680+bob)
     put(img, ASK_Q2, W/2, 860+bob)
-    # meanings line under Q2 (QA CTA must show 1/2/3 meaning)
     put(img, ASK_MEANINGS, W/2, 930+bob, smooth(clamp01((t-0.35)/0.3)))
     for i,pill in enumerate(ASK_PILLS):
         x= 300 + i*240; y= 1020 + 8*math.sin(math.tau*t/0.9 + i)
         k=pop(clamp01((t - 0.3 - i*0.12)/0.25))
         put(img, scaled(pill, k), x, y)
-    for n in range(5):
-        u=(t - (1.0+n*0.35))/1.0
-        if 0<u<1:
-            bx= 260 + (n%3)*260; by= 1320 - 80*ease_out(u)
-            a=int(240*smooth(u/0.2)*(1-smooth((u-0.7)/0.3)))
-            if a>5:
-                fd.rounded_rectangle((bx-80, by-30, bx+80, by+30), radius=20, fill=PANEL2+(a,), outline=CYAN+(a,), width=2)
-                fd.rounded_rectangle((bx-50, by-10, bx+30, by+4), radius=5, fill=MUTED+(a,))
-                fd.rounded_rectangle((bx-50, by+10, bx+50, by+22), radius=5, fill=(96,122,142,a))
-    img.alpha_composite(fx)
+    # CTA extras removed — no floating chat graphics
     return img
 
 def draw_caption(img, text):
@@ -310,8 +289,8 @@ def frames(mode):
 def encode(frame_iter, output: Path):
     output.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
-    # QA: 8 Mbps for 1080p motion graphics
-    cmd=[ffmpeg,"-hide_banner","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:","-an","-c:v","libx264","-preset","medium","-b:v","8000k","-maxrate","8000k","-bufsize","16000k","-pix_fmt","yuv420p","-r",str(FPS),"-movflags","+faststart",str(output)]
+    # QA: force 8.5 Mbps CBR (nal-hrd=cbr pads even simple gradients)
+    cmd=[ffmpeg,"-hide_banner","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","pipe:","-an","-c:v","libx264","-preset","medium","-b:v","8500k","-minrate","8500k","-maxrate","8500k","-bufsize","8500k","-x264-params","nal-hrd=cbr:force-cfr=1","-pix_fmt","yuv420p","-r",str(FPS),"-movflags","+faststart",str(output)]
     proc=subprocess.Popen(cmd, stdin=subprocess.PIPE)
     n=0
     try:
