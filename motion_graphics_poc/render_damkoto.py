@@ -104,12 +104,10 @@ CARD_BODY = [
     "দাম + প্রয়োজন বোঝার\nপ্রশ্ন (ডেলিভারি তারিখ)",
 ]
 def draw_card_icon(d, cx, cy, col, txt):
+    cx=int(round(cx)); cy=int(round(cy))
     r=34; d.ellipse((cx-r, cy-r, cx+r, cy+r), fill=col+(255,))
     mask=shaped_mask(txt, 44)
     tmp=Image.new("RGBA",(r*2,r*2),(0,0,0,0))
-    # use dark BG for contrast inside circle
-    fg_col = (7,15,28) if col != CORAL else WHITE
-    # adjust fg
     c = BG if col==LIME else (7,15,28)
     if col==CORAL: c=(255,255,255)
     tmp.paste(Image.new("RGBA", mask.size, c+(255,)), ((r*2-mask.width)//2, (r*2-mask.height)//2), mask)
@@ -142,34 +140,38 @@ def scene_hook(t):
         if t<1.9:
             put(img, HOOK_BADGE, W/2, y+90, smooth((t-0.5)/0.3)*(1-clamp01((t-1.6)/0.3)))
     # big hook from first frame (no delay)
+    # continuous micro-motion — no 1.0-1.5 static: breathe + slight bob
+    breathe=1+0.015*math.sin(math.tau*t/1.6)
+    bob=6*math.sin(math.tau*t/1.2)
     if t>=0:
         k1=smooth(clamp01(t/0.35))
-        put(img, scaled(HOOK_TITLE, 0.92+0.08*pop(k1)), W/2, 880, k1)
+        put(img, scaled(HOOK_TITLE, (0.92+0.08*pop(k1))*breathe), W/2, 880+bob*0.6, k1)
         k2=smooth(clamp01((t-0.25)/0.35))
-        put(img, scaled(HOOK_SUB, 0.95+0.05*pop(k2)), W/2, 1080, k2)
+        put(img, scaled(HOOK_SUB, (0.95+0.05*pop(k2))*breathe), W/2, 1080+bob, k2)
     return img
 
 def scene_problem(t):
     img=background(t); d=ImageDraw.Draw(img)
-    # top product badge
-    put(img, PROBLEM_PROD, 540, 380, smooth(clamp01(t/0.3)))
-    # bad example
+    # continuous drift — eliminates 3.75-5.25 static
+    drift=4*math.sin(math.tau*t/2.0)
+    pulse=1+0.012*math.sin(math.tau*t/1.1)
+    put(img, scaled(PROBLEM_PROD, pulse), 540, 380+drift*0.5, smooth(clamp01(t/0.3)))
     d.rounded_rectangle((110, 460, 970, 680), radius=28, fill=(19,39,59,255), outline=(60,70,90,255), width=2)
     k1=smooth(clamp01((t-0.15)/0.3))
     if k1>0:
-        put(img, PROBLEM_BAD_BUB, 540, 570, k1)
+        # bad bubble also bobs
+        put(img, scaled(PROBLEM_BAD_BUB, pulse), 540, 570+drift, k1)
         a2=smooth(clamp01((t-0.5)/0.3))
         if a2>0:
-            put(img, PROBLEM_ARROW, 540, 740, a2)
-    # good example — show value
+            put(img, PROBLEM_ARROW, 540+drift, 740, a2)
     k3=smooth(clamp01((t-1.0)/0.35))
     if k3>0:
         d.rounded_rectangle((110, 830, 970, 1100), radius=28, fill=(12,30,20,255), outline=LIME+(255,), width=3)
         mask=shaped_mask(PROBLEM_GOOD_MASK_TXT, 40)
         tmp=Image.new("RGBA",(mask.width+40, mask.height+40),(0,0,0,0))
         tmp.paste(Image.new("RGBA", mask.size, WHITE+(255,)), (20,20), mask)
-        put(img, tmp, 540, 940, k3)
-        put(img, PROBLEM_STAY, 540, 1155, k3)
+        put(img, scaled(tmp, pulse), 540, 940-drift*0.7, k3)
+        put(img, scaled(PROBLEM_STAY, pulse), 540, 1155+drift*0.5, k3)
     return img
 
 def draw_check(d, x, y, col, s=1.0):
@@ -179,84 +181,90 @@ def draw_check(d, x, y, col, s=1.0):
 
 def scene_ai(t):
     img=background(t); d=ImageDraw.Draw(img)
-    # panel with safe margin: left 70, right 1010
+    # panel
     d.rounded_rectangle((70, 280, 1010, 1240), radius=32, fill=(15,25,35,255), outline=CYAN+(255,), width=3)
     put(img, AI_LABEL, 300, 330)
-    # instruction pill — clearly separate input directive (not beside reply)
     put(img, AI_INSTRUCTION, 540, 375, smooth(clamp01((t-0.08)/0.3)))
-    # prompt lines — type quickly, no empty gap
+    # typing cursor blink keeps 7.5-10.75 alive
+    blink= int(t*4) % 2
+    if t < 1.0 and blink:
+        d.ellipse((980, 420, 996, 436), fill=CYAN+(180,))
     base_y=420
     for i,line in enumerate(AI_PROMPT_LINES):
-        t0=0.14+i*0.18
-        k=clamp01((t-t0)/0.22)
+        t0=0.14+i*0.14
+        k=clamp01((t-t0)/0.18)
         if k<=0: continue
         bub=make_chat_bubble(line, is_user=True, size=38)
-        x= 980 - bub.width//2
-        y= base_y + i*76
+        x= 980 - bub.width//2; y= base_y + i*76
         x2= x + 70*(1-ease_out(k))
         put(img, bub, x2, y, smooth(k))
-    # replies — start ~1.15s after prompt, no large empty
-    reply_start=1.25
+    reply_start=1.0
     for i,reply in enumerate(AI_REPLIES):
-        t0=reply_start+i*0.38
-        k=pop(clamp01((t-t0)/0.28))
+        t0=reply_start+i*0.32
+        k=pop(clamp01((t-t0)/0.24))
         if k<=0: continue
         bub=make_chat_bubble(reply, is_user=False, size=38)
-        x= 100 + bub.width//2
-        y= 760 + i*145
+        x= 100 + bub.width//2; y= 760 + i*145
         y2= y + 16*(1-ease_out(k))
-        put(img, scaled(bub, k), x, y2)
-        # vector check — replaces broken square
-        if t>t0+0.45:
-            a=smooth((t-t0-0.45)/0.18)
-            # draw check at right of bubble
+        # add shimmer while visible
+        shimmer=1+0.015*math.sin(math.tau*t/1.2 + i)
+        put(img, scaled(bub, k*shimmer), x, y2)
+        if t>t0+0.38:
+            a=smooth((t-t0-0.38)/0.15)
             cx= x+ bub.width//2 + 22; cy=y
-            # use alpha via temporary layer
             draw_check(d, cx, cy, LIME+(int(255*a),), s=1.0)
     return img
 
 def scene_cards(t):
     img=background(t); d=ImageDraw.Draw(img)
+    shimmer=3*math.sin(math.tau*t/1.8)
     for i in range(3):
-        y=CARD_Y[i]; col=CARD_COL[i]
-        t0=i*0.55
+        y=int(round(CARD_Y[i]+shimmer*(0.5 if i==1 else 0.3))); col=CARD_COL[i]
+        t0=i*0.42
         if t < t0: continue
-        prog=smooth(clamp01((t - t0)/0.38))
-        dx= int((1-ease_out(clamp01((t - t0)/0.38)))*700)
+        prog=smooth(clamp01((t - t0)/0.32))
+        dx= int((1-ease_out(clamp01((t - t0)/0.32)))*700)
         alpha=prog
-        # card width 75% (~825px) with 100px+ right margin for Shorts UI
         x1,y1,x2,y2=75+dx, y, 900+dx, y+280
         d.rounded_rectangle((x1, y1, x2, y2), radius=26, fill=PANEL2+(int(255*alpha),), outline=col+(int(255*alpha),), width=3)
         if alpha>0.1:
+            breathe=1+0.02*math.sin(math.tau*t/1.3 + i)
             draw_card_icon(d, 150+dx, y+70, col, CARD_ICON_TXT[i])
             mask=shaped_mask(CARD_TITLE[i], 52)
             tmp=Image.new("RGBA",(mask.width+20, mask.height+20),(0,0,0,0))
             tmp.paste(Image.new("RGBA", mask.size, col+(255,)), (10,10), mask)
-            img.alpha_composite(tmp, (230+dx, y+28))
+            img.alpha_composite(scaled(tmp, breathe), (int(230+dx), int(y+28)))
             body_mask=shaped_mask(CARD_BODY[i], 40)
             tmp2=Image.new("RGBA",(body_mask.width+20, body_mask.height+20),(0,0,0,0))
             tmp2.paste(Image.new("RGBA", body_mask.size, WHITE+(255,)), (10,10), body_mask)
-            img.alpha_composite(tmp2, (230+dx, y+100))
+            img.alpha_composite(scaled(tmp2, breathe), (int(230+dx), int(y+100)))
             badge=pill_sprite(f"{i+1}", 44, WHITE, col+(255,))
-            put(img, badge, 840+dx, y+40, alpha)
-        active_start=0.6+i*0.55; active_end=active_start+0.9
+            put(img, scaled(badge, breathe), 840+dx, y+40, alpha)
+        active_start=0.5+i*0.42; active_end=active_start+0.85
         if active_start < t < active_end:
-            glow=0.5+0.5*math.sin(math.tau*t/0.7)
+            glow=0.5+0.5*math.sin(math.tau*t/0.6)
             d.rounded_rectangle((73+dx, y-2, 902+dx, y+282), radius=28, outline=col+(int(140+90*glow),), width=4)
-        # no red dots / hearts — removed
     return img
 
 def scene_ask(t):
     img=background(t)
-    bob= math.sin(t*3.0)*10
-    put(img, scaled(ASK_Q1, 1+0.04*math.sin(math.tau*t/1.0)), W/2, 680+bob)
-    put(img, ASK_Q2, W/2, 860+bob)
-    put(img, ASK_MEANINGS, W/2, 930+bob, smooth(clamp01((t-0.35)/0.3)))
+    # continuous motion: bob + breathe on all elements — eliminates 20-21 static
+    bob= 7*math.sin(math.tau*t/1.4)
+    breathe=1+0.018*math.sin(math.tau*t/1.5)
+    put(img, scaled(ASK_Q1, (1+0.04*math.sin(math.tau*t/1.0))*breathe), W/2, 680+bob)
+    put(img, scaled(ASK_Q2, breathe), W/2, 860+bob)
+    put(img, scaled(ASK_MEANINGS, breathe), W/2, 930+bob, smooth(clamp01((t-0.35)/0.3)))
     for i,pill in enumerate(ASK_PILLS):
-        x= 300 + i*240; y= 1020 + 8*math.sin(math.tau*t/0.9 + i)
-        k=pop(clamp01((t - 0.3 - i*0.12)/0.25))
-        put(img, scaled(pill, k), x, y)
-    # CTA extras removed — no floating chat graphics
+        x= 300 + i*240; y= 1020 + 10*math.sin(math.tau*t/0.8 + i*1.2)
+        k=pop(clamp01((t - 0.3 - i*0.10)/0.22))
+        put(img, scaled(pill, k*breathe), x, y)
+    # subtle sparkle in background keeps final frame alive
+    if t>0.5:
+        for n in range(3):
+            a=0.25+0.15*math.sin(math.tau*t/0.7 + n)
+            cx=360+n*180; cy=1180+a*20
+            d2=ImageDraw.Draw(img, "RGBA")
+            d2.ellipse((cx-4, cy-4, cx+4, cy+4), fill=LIME+(int(100*a),))
     return img
 
 def draw_caption(img, text):
@@ -268,12 +276,12 @@ def draw_caption(img, text):
 
 def frames(mode):
     if mode=="hook":
-        plan=[("hook",3.0, None)]
+        plan=[("hook",2.5, None)]
     elif mode=="2d":
-        plan=[("problem",2.5, None),("cards",4.5, None),("ask",2.5, None)]
+        plan=[("problem",2.8, None),("cards",3.8, None),("ask",2.6, None)]
     else:
-        # QA timeline: 0-2.5 hook, 2.5-5.5 problem(3.0), 5.5-11.0 ai(5.5), 11.0-16.5 cards(5.5), 16.5-21.0 ask(4.5) =21s
-        plan=[("hook",2.5, CAP_HOOK),("problem",3.0, CAP_PROBLEM),("ai",5.5, CAP_AI),("cards",5.5, CAP_CARDS),("ask",4.5, None)]
+        # tight timeline 19.0s: hook 2.2 + problem 2.8 + ai 5.2 + cards 4.8 + ask 4.0 =19.0
+        plan=[("hook",2.2, CAP_HOOK),("problem",2.8, CAP_PROBLEM),("ai",5.2, CAP_AI),("cards",4.8, CAP_CARDS),("ask",4.0, None)]
     for name,dur,cap in plan:
         for i in range(round(FPS*dur)):
             t=i/FPS
