@@ -3,28 +3,29 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070d17;color:#f5f7fb;font-family:system-ui,sans-serif}body{min-height:100vh;display:grid;place-items:center;padding:14px}.wrap{width:min(96vw,560px);display:flex;flex-direction:column;align-items:center;gap:10px}.label{font-size:15px;color:#d5e2ef;text-align:center}.player{position:relative;height:min(70vh,820px);width:100%;background:#000;border:1px solid #26384a;border-radius:14px;overflow:hidden;box-shadow:0 16px 60px #0009}video{width:100%;height:100%;object-fit:contain;background:#000}.hint{font-size:13px;color:#9aafc1;text-align:center}.group{display:flex;flex-direction:column;align-items:center;gap:6px}.cap{font-size:12px;color:#7f95a8;letter-spacing:.02em}.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}button{background:#1b2c3d;color:#d5e2ef;border:1px solid #3a5268;border-radius:20px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}button.on{background:#d5ff51;color:#0b1622;border-color:#d5ff51}
 #sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#d5ff51;color:#0b1622;border:0;border-radius:999px;padding:16px 26px;font-size:20px;font-weight:700;box-shadow:0 8px 30px #000a;display:none}
-</style></head><body><main class="wrap"><div class="label" id="label"></div><div class="player"><video id="v" controls autoplay muted loop playsinline preload="auto">এই ব্রাউজারে MP4 চালানো যাচ্ছে না।</video><button id="sound">🔊 সাউন্ড শুনুন</button></div><div class="hint" id="hint"></div><div id="groups" style="display:flex;flex-direction:column;gap:10px;align-items:center"></div></main>
+.badge{font-size:12px;color:#7f95a8;background:#0f1d2a;border:1px solid #26384a;border-radius:8px;padding:6px 10px;text-align:center}
+</style></head><body><main class="wrap"><div class="label" id="label"></div><div class="player"><video id="v" controls autoplay muted loop playsinline preload="auto">এই ব্রাউজারে MP4 চালানো যাচ্ছে না।</video><button id="sound">🔊 সাউন্ড শুনুন</button></div><div class="hint" id="hint"></div><div class="badge" id="badge">✅ QA ফিক্স: হুক ১ বাবল, AI সঠিক তথ্য, সাবটাইটেল ওভারল্যাপ ঠিক, আইকন ঠিক, ৮ Mbps</div><div id="groups" style="display:flex;flex-direction:column;gap:10px;align-items:center"></div></main>
 <script>
 const v=document.getElementById('v'),label=document.getElementById('label'),hint=document.getElementById('hint'),sound=document.getElementById('sound'),groups=document.getElementById('groups');
-const V='?v=20261216b';
+const V='?v=20261216c';
 const groupsDef=[
- {cap:'নতুন — ‘দাম কত?’ · ভয়েস + মিউজিক (২২ সেকেন্ড)',keys:['dm1','dm2','dm3','d_voice']},
+ {cap:'নতুন — ‘দাম কত?’ · ভয়েস + মিউজিক (২১ সেকেন্ড) — QA ফিক্সড',keys:['dm1','dm2','dm3','d_voice']},
  {cap:'শুধু মিউজিক — দাম কত? (ভয়েস নেই)',keys:['do1','do2','do3']},
- {cap:'দাম কত? — ড্রাফট / হুক (অডিও নেই)',keys:['damkoto','damkoto_hook','damkoto_2d']},
+ {cap:'দাম কত? — ড্রাফট / হুক (অডিও নেই) — ২১s / ৩s',keys:['damkoto','damkoto_hook','damkoto_2d']},
  {cap:'আগের প্রজেক্ট — ১০০ টাকা (২১.৪ সেকেন্ড)',keys:['m1','m2','m3','voice']},
  {cap:'অন্যান্য',keys:['o1','o2','o3','draft','2d','hook','tts']}
 ];
 const versions=[
- {key:'dm1',btn:'১ · আপবিট',src:'outputs/short_damkoto_music1.mp4',audio:true,label:'দাম কত? ১ · আপবিট ১২০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড · -১৪ LUFS'},
- {key:'dm2',btn:'২ · লো-ফাই',src:'outputs/short_damkoto_music2.mp4',audio:true,label:'দাম কত? ২ · লো-ফাই ৮০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড'},
- {key:'dm3',btn:'৩ · প্লেফুল',src:'outputs/short_damkoto_music3.mp4',audio:true,label:'দাম কত? ৩ · প্লেফুল ১০৭ BPM — ভয়েস + নিজে বানানো মিউজিক · ২২ সেকেন্ড'},
- {key:'d_voice',btn:'মিউজিক ছাড়া',src:'outputs/short_damkoto_voice.mp4',audio:true,label:'দাম কত? — ভয়েস আছে, মিউজিক নেই · ২২ সেকেন্ড · -১৪ LUFS'},
+ {key:'dm1',btn:'১ · আপবিট',src:'outputs/short_damkoto_music1.mp4',audio:true,label:'দাম কত? ১ · আপবিট ১২০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২১ সেকেন্ড · -১৪ LUFS · QA ফিক্সড'},
+ {key:'dm2',btn:'২ · লো-ফাই',src:'outputs/short_damkoto_music2.mp4',audio:true,label:'দাম কত? ২ · লো-ফাই ৮০ BPM — ভয়েস + নিজে বানানো মিউজিক · ২১ সেকেন্ড'},
+ {key:'dm3',btn:'৩ · প্লেফুল',src:'outputs/short_damkoto_music3.mp4',audio:true,label:'দাম কত? ৩ · প্লেফুল ১০৭ BPM — ভয়েস + নিজে বানানো মিউজিক · ২১ সেকেন্ড'},
+ {key:'d_voice',btn:'মিউজিক ছাড়া',src:'outputs/short_damkoto_voice.mp4',audio:true,label:'দাম কত? — ভয়েস আছে, মিউজিক নেই · ২১ সেকেন্ড · -১৪ LUFS'},
  {key:'do1',btn:'১ · আপবিট',src:'outputs/short_damkoto_music1_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ১ · আপবিট — ভয়েস নেই · -১৬ LUFS'},
  {key:'do2',btn:'২ · লো-ফাই',src:'outputs/short_damkoto_music2_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ২ · লো-ফাই — ভয়েস নেই'},
  {key:'do3',btn:'৩ · প্লেফুল',src:'outputs/short_damkoto_music3_only.mp4',audio:true,label:'দাম কত? শুধু মিউজিক ৩ · প্লেফুল — ভয়েস নেই'},
- {key:'damkoto',btn:'▶ দাম কত? · ২২s',src:'outputs/short_damkoto_draft.mp4',audio:false,label:'‘দাম কত?’ ড্রাফট · ২২ সেকেন্ড · ভয়েস/মিউজিক ছাড়া (প্রিভিউ)'},
- {key:'damkoto_hook',btn:'হুক · ৩.৬s',src:'outputs/hook_damkoto_2d.mp4',audio:false,label:'হুক · ৩.৬ সেকেন্ড · ‘দাম কত?’'},
- {key:'damkoto_2d',btn:'শুধু 2D',src:'outputs/short_damkoto_2d.mp4',audio:false,label:'শুধু 2D অংশ · ১২.৫ সেকেন্ড · অডিও নেই'},
+ {key:'damkoto',btn:'▶ দাম কত? · ২১s',src:'outputs/short_damkoto_draft.mp4',audio:false,label:'‘দাম কত?’ ড্রাফট · ২১ সেকেন্ড · ভয়েস/মিউজিক ছাড়া (প্রিভিউ) · QA ফিক্সড'},
+ {key:'damkoto_hook',btn:'হুক · ৩s',src:'outputs/hook_damkoto_2d.mp4',audio:false,label:'হুক · ৩ সেকেন্ড · ১ বাবল + বড় হুক'},
+ {key:'damkoto_2d',btn:'শুধু 2D',src:'outputs/short_damkoto_2d.mp4',audio:false,label:'শুধু 2D অংশ · ৯.৫ সেকেন্ড · অডিও নেই'},
  {key:'m1',btn:'১ · আপবিট',src:'outputs/short_100taka_music1.mp4',audio:true,label:'১০০ টাকা ১ · আপবিট (~১২৭ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
  {key:'m2',btn:'২ · লো-ফাই',src:'outputs/short_100taka_music2.mp4',audio:true,label:'১০০ টাকা ২ · লো-ফাই (~৯২ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},
  {key:'m3',btn:'৩ · প্লেফুল',src:'outputs/short_100taka_music3.mp4',audio:true,label:'১০০ টাকা ৩ · প্লেফুল মারিম্বা (~১১৫ BPM) — ভয়েস + মিউজিক · ২১.৪ সেকেন্ড'},

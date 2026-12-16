@@ -7,7 +7,7 @@ Duration 20.5s, musical hit at 19.5s, tail to 20.5s.
 from pathlib import Path
 import numpy as np, wave, argparse
 SR=44100
-DUR=22.0
+DUR=21.0
 N=int(SR*DUR)
 TAIL=SR*3
 TAU=2*np.pi
@@ -154,7 +154,7 @@ def finish(stems,stats=False,voice_cut=-3,mid_cut=0,**kw):
         if voice_cut: mix[:,c]=shape(mix[:,c], dip(2500,voice_cut))
         if mid_cut: mix[:,c]=shape(mix[:,c], dip(800,mid_cut,width=1))
     return master(mix,**kw)
-MUSIC_HIT=21.0
+MUSIC_HIT=20.0
 DURATION=20.5
 
 def track_upbeat(stats=False):
