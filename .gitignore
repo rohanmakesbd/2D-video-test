@@ -1,5 +1,0 @@
-.venv/
-outputs/*.mp4
-outputs/*.wav
-__pycache__/
-*.py[cod]
