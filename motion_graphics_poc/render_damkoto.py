@@ -258,13 +258,17 @@ def scene_ask(t):
         x= 300 + i*240; y= 1020 + 10*math.sin(math.tau*t/0.8 + i*1.2)
         k=pop(clamp01((t - 0.3 - i*0.10)/0.22))
         put(img, scaled(pill, k*breathe), x, y)
-    # subtle sparkle in background keeps final frame alive
-    if t>0.5:
-        for n in range(3):
-            a=0.25+0.15*math.sin(math.tau*t/0.7 + n)
-            cx=360+n*180; cy=1180+a*20
-            d2=ImageDraw.Draw(img, "RGBA")
-            d2.ellipse((cx-4, cy-4, cx+4, cy+4), fill=LIME+(int(100*a),))
+    # strong motion to keep 17-18.3 alive after voice ends — progress sweep + particles
+    d2=ImageDraw.Draw(img, "RGBA")
+    # top progress bar sweeping (moves every frame)
+    prog=clamp01(t/3.3)
+    d2.rounded_rectangle((70, 1280, 70+int(940*prog), 1290), radius=5, fill=LIME+(220,))
+    # particles drifting up
+    for n in range(6):
+        px=120+n*160 + 10*math.sin(math.tau*t/1.1 + n)
+        py= 1350 - (t*120 + n*70) % 280
+        a=int(140+80*math.sin(math.tau*t/1.3 + n))
+        d2.ellipse((px-5, py-5, px+5, py+5), fill=(CYAN if n%2 else LIME)+(a,))
     return img
 
 def draw_caption(img, text):
@@ -278,10 +282,10 @@ def frames(mode):
     if mode=="hook":
         plan=[("hook",2.5, None)]
     elif mode=="2d":
-        plan=[("problem",2.8, None),("cards",3.8, None),("ask",2.6, None)]
+        plan=[("problem",2.8, None),("cards",3.8, None),("ask",2.2, None)]
     else:
-        # tight timeline 19.0s: hook 2.2 + problem 2.8 + ai 5.2 + cards 4.8 + ask 4.0 =19.0
-        plan=[("hook",2.2, CAP_HOOK),("problem",2.8, CAP_PROBLEM),("ai",5.2, CAP_AI),("cards",4.8, CAP_CARDS),("ask",4.0, None)]
+        # 18.3s: hook 2.2 + problem 2.8 + ai 5.2 + cards 4.8 + ask 3.3 =18.3 (tail 0.6s after voice 17.69)
+        plan=[("hook",2.2, CAP_HOOK),("problem",2.8, CAP_PROBLEM),("ai",5.2, CAP_AI),("cards",4.8, CAP_CARDS),("ask",3.3, None)]
     for name,dur,cap in plan:
         for i in range(round(FPS*dur)):
             t=i/FPS
