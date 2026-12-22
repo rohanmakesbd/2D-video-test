@@ -10,7 +10,7 @@ export FFMPEG="${FFMPEG:-ffmpeg}"
 "$PY" src/make_audio.py
 node src/render.js video build/video_silent.mp4
 "$FFMPEG" -y -v error -i build/video_silent.mp4 -i build/mix.wav -map 0:v -map 1:a \
-  -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest output/eim1_storytelling_short.mp4
+  -c:v copy -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest output/eim1_storytelling_short_v2.mp4
 node src/render.js covers output
 node src/render.js assets assets/visuals
-echo "done: output/eim1_storytelling_short.mp4"
+echo "done: output/eim1_storytelling_short_v2.mp4"

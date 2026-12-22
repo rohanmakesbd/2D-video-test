@@ -2,7 +2,8 @@
 """Voice track, original music and sound effects, and the final mix for the Short.
 
 Everything except the voice is synthesized here from sine waves and noise, so there is no
-third-party audio and nothing to license. Voice lines are the user's own TTS files.
+third-party audio and nothing to license. Voice lines are the user's own TTS files; the
+silence cuts and speed listed in the timeline are applied to them here.
 
   python src/make_audio.py            -> output/voiceover.wav, build/music.wav,
                                          build/sfx.wav, build/mix.wav
@@ -24,6 +25,7 @@ SR = 48000
 TL = json.loads((ROOT / "build/timeline.json").read_text())
 Q = TL["cues"]
 N = int(round(TL["duration"] * SR))
+S2, S3 = TL["scenes"]["s2"][0], TL["scenes"]["s3"][0]
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 RNG = np.random.default_rng(7)
 
@@ -94,12 +96,27 @@ def compress(x, threshold=-19.0, ratio=2.2, attack=0.004, release=0.09):
     return x * db(-over * (1 - 1 / ratio))
 
 
+def edit_voice(x, cuts=(), tempo=1.0):
+    """Remove the listed silent stretches (10 ms crossfade), then speed up without changing pitch."""
+    k = int(0.01 * SR)
+    ramp = np.linspace(0, 1, k)
+    for a, b in sorted(cuts, reverse=True):
+        i, j = int(a * SR), int(b * SR)
+        x = np.concatenate([x[:i], x[i : i + k] * (1 - ramp) + x[j : j + k] * ramp, x[j + k :]])
+    if tempo != 1.0:
+        raw = subprocess.run([FFMPEG, "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                              "-af", f"atempo={tempo}", "-f", "f32le", "pipe:1"],
+                             input=x.astype(np.float32).tobytes(), check=True, capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    return x
+
+
 def voice_track():
     meter = pyln.Meter(SR)
     bus = np.zeros(N)
     report = []
     for line in TL["vo"]:
-        x = decode(ROOT / line["file"])
+        x = edit_voice(decode(ROOT / line["file"]), line.get("cuts", []), line.get("tempo", 1.0))
         x = filt(x, "highpass", 75)
         x = x * db(VOICE_LUFS - meter.integrated_loudness(x))
         x = compress(x)
@@ -159,8 +176,8 @@ def shaker(dur=0.07):
 
 def music():
     bus = np.zeros((N, 2))
-    beat = 9.216 / 16  # the lesson (9.22 s) lands on a downbeat
-    lesson, cta = 9.216, 26 * beat
+    beat = S3 / 14  # about 103 BPM; the lesson lands on a downbeat
+    lesson, cta = S3, 24 * beat
 
     def arp(chord, t0, t1, octave=0, gain=0.11, step=beat / 2, bright=1.0):
         pattern = [0, 1, 2, 1, 3, 2, 1, 2]
@@ -180,11 +197,11 @@ def music():
     riser *= np.linspace(0, 1, len(riser)) ** 2.4
     add(bus, Q["wedding"] - 1.02, fade(riser), 0.055)
     # virtual world: bright F major
-    add(bus, Q["wedding"], pad([53, 60, 64, 69], 1.55), 0.19)
-    arp([65, 69, 72, 76], Q["wedding"] + 0.05, 3.5, gain=0.085, step=beat / 3)
+    add(bus, Q["wedding"], pad([53, 60, 64, 69], S2 - Q["wedding"] + 0.25), 0.19)
+    arp([65, 69, 72, 76], Q["wedding"] + 0.05, S2 - 0.06, gain=0.085, step=beat / 3)
     # story: Am F C G
     chords = [([57, 60, 64], 45), ([53, 57, 60], 41), ([55, 60, 64], 48), ([55, 59, 62], 43)]
-    t, k = 6 * beat, 0
+    t, k = 5.5 * beat, 0
     while t < lesson - 0.05:
         chord, root = chords[k % 4]
         dur = min(2.5 * beat, lesson - t)
@@ -217,9 +234,10 @@ def music():
     add(bus, cta, pad([53, 57, 60], 1.5), 0.13)
     arp([65, 69, 72], cta, cta + 1.4, gain=0.07)
     add(bus, cta + 1.4, pad([48, 55, 60, 64], TL["duration"] - cta - 1.4), 0.15)
-    arp([72, 76, 79], cta + 1.4, 18.7, gain=0.055)
+    arp([72, 76, 79], cta + 1.4, TL["duration"] - 0.6, gain=0.055)
+    # a small rising answer once the closing question has been asked
     for i, m in enumerate([60, 64, 67, 72]):
-        add(bus, Q["comment"] + 0.3 + i * 0.09, pluck(m + 12, 1.0, 0.5), 0.07, pan=-0.3 + 0.2 * i)
+        add(bus, Q["question"] + 0.2 + i * 0.09, pluck(m + 12, 1.0, 0.5), 0.07, pan=-0.3 + 0.2 * i)
 
     # the music "loses power" with the lamp and comes back with the light
     a, b = int(Q["powercut"] * SR), int(Q["lampon"] * SR)
@@ -338,22 +356,24 @@ def effects():
     add(bus, Q["wedding"] + 0.22, bell(1568, 1.4), 0.075, pan=-0.3)
     add(bus, Q["wedding"] + 0.62, bell(2093, 1.2), 0.05, pan=0.3)
     # transitions
-    add(bus, 3.56 - 0.21, whoosh(), 0.17)
-    for t, f in ((3.72, 480), (4.03, 560), (4.35, 660)):
+    add(bus, S2 - 0.21, whoosh(), 0.17)
+    for t, f in ((S2 + 0.06, 480), (S2 + 0.14, 560), (S2 + 0.22, 660)):
         add(bus, t, pop_sfx(f), 0.09)
     for t, f, pan in ((Q["chip"], 520, -0.6), (Q["gaan"], 660, -0.2), (Q["kobita"], 780, 0.2), (Q["biye"], 920, 0.6)):
         add(bus, t, pop_sfx(f), 0.19, pan)
         add(bus, t, click(2400), 0.09, pan)
-    add(bus, 6.05, pop_sfx(420), 0.08)
+    add(bus, Q["job"], pop_sfx(420), 0.08)
     add(bus, Q["gaan"] + 0.02, click(800), 0.14)
     for i, m in enumerate((76, 79, 84)):
         add(bus, Q["gaan"] + 0.12 + i * 0.1, pluck(m, 0.35), 0.065, pan=-0.5)
     add(bus, Q["biye"] + 0.08, bell(1568, 1.0), 0.06, pan=0.2)
-    add(bus, 9.22 - 0.21, whoosh(), 0.17)
-    add(bus, 9.32, bell(880, 0.7), 0.07)
+    add(bus, S3 - 0.21, whoosh(), 0.17)
+    add(bus, S3 + 0.1, bell(880, 0.7), 0.07)
     for k in ("feat1", "feat2", "feat3"):
         add(bus, Q[k], click(1700), 0.12)
     add(bus, Q["price"], click(1200), 0.16)
+    add(bus, Q["feature"], pop_sfx(640, 0.12), 0.14)
+    add(bus, Q["lift"], whoosh(0.34, 600, 3200), 0.1)
     # load shedding, then the lamp
     add(bus, Q["powercut"] - 0.01, click(900), 0.3)
     add(bus, Q["powercut"], power_down(), 0.14)
@@ -365,9 +385,6 @@ def effects():
     add(bus, Q["pin"] + 0.03, click(3000), 0.12, 0.4)
     # into the phone
     add(bus, Q["toPhone"] - 0.04, whoosh(0.5, 300, 2600), 0.15)
-    for i in range(3):
-        add(bus, Q["swap"] + 0.32 * i, whoosh(0.14, 900, 4500), 0.09, -0.35)
-        add(bus, Q["swap"] + 0.32 * i + 0.07, click(2200 + 300 * i), 0.1, -0.35)
     add(bus, Q["bubble"], pop_sfx(560, 0.13), 0.15, 0.4)
     add(bus, Q["question"], bell(1318.5, 0.9), 0.055)
     add(bus, Q["comment"], pop_sfx(820, 0.12), 0.18, 0.35)

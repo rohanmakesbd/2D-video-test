@@ -8,6 +8,10 @@ const {
   hexA, rr, box, shadow, noShadow, circle, line, font, text, textWidth, segments, at, pop, rnd,
 } = L;
 
+// the product feature that the lesson turns into a story, and where its tag comes to rest
+const FEATURE = '৮ ঘণ্টা ব্যাকআপ';
+const FEATURE_Y = 552;
+
 // ---------------------------------------------------------------- background
 function background(ctx, t, q) {
   const g = ctx.createLinearGradient(0, 0, 0, H);
@@ -17,7 +21,7 @@ function background(ctx, t, q) {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   // soft mood light: cyan for the lab, amber for the virtual world and the lesson
-  const warm = t < q.wedding ? 0 : t < 3.56 ? 1 : t < q.biye ? 0 : t < 9.22 ? prog(t, q.biye, 0.5) : 1;
+  const warm = t < q.wedding ? 0 : t < q.s2 ? 1 : t < q.biye ? 0 : t < q.s3 ? prog(t, q.biye, 0.5) : 1;
   const glow = (color, alpha) => {
     if (alpha <= 0) return;
     const r = ctx.createRadialGradient(540, 860, 40, 540, 860, 820);
@@ -56,7 +60,7 @@ function hookHeadline(ctx, t, q) {
 }
 
 function hookChip(ctx, t, q) {
-  const zoom = 1 + 0.14 * inCubic(prog(t, 1.7, q.wedding - 1.7));
+  const zoom = 1 + 0.14 * inCubic(prog(t, q.wedding - 0.54, 0.54));
   at(ctx, 540, 960, zoom, 1, () => {
     const rise = outBack(prog(t, -0.12, 0.72), 1.5);
     const ry = lerp(930, 644, rise);
@@ -201,13 +205,13 @@ function chainTile(ctx, t, i, t0, latest) {
 }
 
 function scene2(ctx, t, q) {
-  const start = 3.56;
+  const start = q.s2;
   // title: large while the agents arrive, then it steps up to make room for the chain
   const m = inOutCubic(prog(t, q.chip - 0.3, 0.34));
   const ty = lerp(392, 316, m), ts = lerp(104, 58, m);
   const tp = pop(t, start + 0.1);
   at(ctx, 540, ty - 30, tp.s, tp.a, () => segments(ctx, [['OpenAI-এর ', C.text], ['পরীক্ষা', C.cyan]], 540, ty, ts));
-  const sub = (1 - prog(t, q.chip - 0.34, 0.2)) * prog(t, 4.3, 0.25);
+  const sub = (1 - prog(t, q.chip - 0.26, 0.18)) * prog(t, start + 0.22, 0.2);
   if (sub > 0) {
     ctx.save();
     ctx.globalAlpha = sub;
@@ -247,13 +251,13 @@ function scene2(ctx, t, q) {
   box(ctx, 906, 1130, 24, 46, 8, '#1C2945');
 
   // the job: chip work, which stalls once the agents turn to songs and poems
-  const job = pop(t, 6.05, 0.3);
+  const job = pop(t, q.job, 0.3);
   const stalled = t >= q.gaan;
   at(ctx, 540, 1136, job.s, job.a, () => {
     box(ctx, 338, 1098, 404, 76, 24, C.card2, stalled ? hexA(C.amber, 0.8) : '#3C5484', 3);
     text(ctx, 'চিপের কাজ', 366, 1140, { size: 36, align: 'left' });
     box(ctx, 366, 1154, 348, 8, 4, '#33456B');
-    const done = 0.12 + 0.5 * outCubic(prog(t, 6.15, q.gaan - 6.15));
+    const done = 0.12 + 0.5 * outCubic(prog(t, q.job + 0.1, q.gaan - q.job - 0.1));
     box(ctx, 366, 1154, 348 * done, 8, 4, stalled ? C.amber : C.cyan);
     if (stalled) {
       box(ctx, 678, 1112, 10, 32, 4, C.amber);
@@ -283,19 +287,19 @@ function scene2(ctx, t, q) {
     at(ctx, x, y + 80, p.s, p.a, fn);
   };
   // probe agent on top of the chip
-  enter(4.35, 540, 680, () => A.robot(ctx, 540, 692 + lift(2), 108, t, {
+  enter(start + 0.14, 540, 680, () => A.robot(ctx, 540, 692 + lift(2), 108, t, {
     seed: 5, mood: t > q.gaan ? 'happy' : 'calm', acc: t > q.gaan ? null : 'probe',
     armL: t > q.gaan ? -0.8 : 1.1, armR: t > q.gaan ? -0.8 : 1.1,
   }));
   A.chip(ctx, 540, 942, 290, t, { glow: 0.55 + 0.45 * talk, scan: t < q.gaan, core: 1 });
   // music agent
-  enter(3.72, 182, 930, () => A.robot(ctx, 182, 912 + lift(0), 140, t, {
+  enter(start + 0.02, 182, 930, () => A.robot(ctx, 182, 912 + lift(0), 140, t, {
     seed: 1, look: 1, acc: 'phones', mood: t > q.gaan ? 'happy' : 'calm',
     armL: t > q.gaan ? -0.7 + 0.35 * Math.sin(t * 9) : 1.1, armR: t > q.gaan ? 0.1 : 0.45,
     lean: t > q.gaan ? Math.sin(t * 7.6) * 0.09 : 0,
   }));
   // poetry agent
-  enter(4.03, 898, 930, () => A.robot(ctx, 892, 912 + lift(1), 140, t, {
+  enter(start + 0.08, 898, 930, () => A.robot(ctx, 892, 912 + lift(1), 140, t, {
     seed: 3, look: -1, acc: t > q.chip + 0.4 ? 'paper' : null, mood: t > q.kobita ? 'happy' : 'calm',
     armR: t > q.kobita ? -0.35 : 0.9, armL: 0.55,
   }));
@@ -346,7 +350,7 @@ function scene2(ctx, t, q) {
   }
   // source line keeps the story honest
   ctx.save();
-  ctx.globalAlpha = prog(t, 4.0, 0.3);
+  ctx.globalAlpha = prog(t, start + 0.25, 0.3);
   text(ctx, 'সূত্র: OpenAI-এর রিপোর্ট, ডিসেম্বর ২০২৬', 540, 1208, { size: 32, color: C.muted });
   ctx.restore();
 }
@@ -367,12 +371,13 @@ function productCard(ctx, t, q) {
     box(ctx, x + w - 188, y + 44, 144, 52, 26, '#1A2439', '#4B5A79', 2);
     text(ctx, 'উদাহরণ', x + w - 116, y + 82, { size: 32, color: '#A7B2C8' });
     text(ctx, 'রিচার্জেবল ল্যাম্প', x + 52, y + 382, { size: 62, color: '#DCE2EE', align: 'left' });
-    const rows = [['৩টা মোড', q.feat1], ['USB চার্জ', q.feat2], ['৬ ঘণ্টা ব্যাকআপ', q.feat3]];
+    const rows = [[FEATURE, q.feat1], ['৩টা মোড', q.feat2], ['USB চার্জ', q.feat3]];
     rows.forEach(([label, t0], i) => {
       const p = prog(t, t0, 0.22);
-      if (p <= 0) return;
+      // from q.feature on, featureTag() draws the first row
+      if (p <= 0 || (i === 0 && t >= q.feature)) return;
       ctx.save();
-      ctx.globalAlpha *= p;
+      ctx.globalAlpha *= p * (1 - 0.45 * prog(t, q.feature, 0.22));
       const ry = y + 452 + i * 66;
       const dx = (1 - outCubic(p)) * -34;
       box(ctx, x + 56 + dx, ry - 29, 22, 22, 6, '#7C8AA8');
@@ -399,6 +404,36 @@ function powerCut(ctx, t, q) {
     A.bulb(ctx, 540, 752, 120, false);
     line(ctx, [[470, 690], [612, 830]], '#8A97B3', 12);
     text(ctx, 'লোডশেডিং!', 540, 946, { size: 104 });
+  });
+}
+
+// The one feature the story is built on. It is tagged on the card, lifts to the top of the story
+// picture and stays there, so feature and story can be read in the same frame.
+function featureTag(ctx, t, q) {
+  if (t < q.feature) return;
+  const p = outCubic(prog(t, q.feature, 0.22)); // the tag grows in
+  const m = inOutCubic(prog(t, q.lift, 0.34)); // the row travels up
+  const size = lerp(52, 58, m), tagSize = lerp(34, 38, m);
+  const tagW = textWidth(ctx, 'ফিচার', tagSize) + 40, tagH = lerp(52, 60, m);
+  const textW = textWidth(ctx, FEATURE, size);
+  const w = 16 + tagW + 18 + textW + 30, h = lerp(78, 94, m);
+  const x = lerp(212, 540 - w / 2, m), cy = lerp(990, FEATURE_Y, m);
+  const pulse = 1 + 0.06 * Math.sin(Math.PI * prog(t, q.lift + 0.34, 0.3));
+  at(ctx, x + w / 2, cy, pulse, 1, () => {
+    ctx.save();
+    ctx.globalAlpha *= p;
+    shadow(ctx, 30, 10);
+    box(ctx, x, cy - h / 2, w, h, h / 2, C.card2);
+    noShadow(ctx);
+    box(ctx, x, cy - h / 2, w, h, h / 2, null, C.cyan, 4);
+    box(ctx, x + 16, cy - tagH / 2, tagW * p, tagH, tagH / 2, C.cyan);
+    ctx.globalAlpha *= clamp((p - 0.6) / 0.4);
+    text(ctx, 'ফিচার', x + 16 + tagW / 2, cy + tagSize * 0.36, { size: tagSize, color: C.ink });
+    ctx.restore();
+    // the bullet of the plain row fades out while its text makes room for the tag
+    if (p < 1) box(ctx, 236, cy - 29 + 18, 22, 22, 6, hexA('#7C8AA8', 1 - p));
+    const tx = lerp(280, x + 16 + tagW + 18, p);
+    text(ctx, FEATURE, tx, cy + size * 0.35, { size, color: p > 0.5 ? C.text : '#AAB5CB', align: 'left' });
   });
 }
 
@@ -451,12 +486,15 @@ function storyCaption(ctx, t, q) {
     noShadow(ctx);
     if (saved > 0) box(ctx, 112, 1082, 856, 108, 30, null, hexA(C.amber, saved), 9);
     segments(ctx, [['লোডশেডিং হলেও ', C.ink], ['পড়া থামে না।', '#B45A06']], 540, 1156, 56);
+    const tagW = textWidth(ctx, 'গল্প', 38) + 52;
+    box(ctx, 142, 1052, tagW, 58, 29, C.amber);
+    text(ctx, 'গল্প', 142 + tagW / 2, 1094, { size: 38, color: C.ink });
   });
   if (saved > 0) {
     const drop = outBack(prog(t, q.pin, 0.3), 2.2);
     const y = lerp(990, 1056, drop);
     ctx.save();
-    ctx.globalAlpha = saved;
+    ctx.globalAlpha *= saved;
     shadow(ctx, 18, 8);
     ctx.beginPath();
     ctx.moveTo(924, y - 26);
@@ -478,6 +516,7 @@ function memoryBubble(ctx, t, q) {
   const p = pop(t, q.memory);
   if (p.a <= 0) return;
   at(ctx, 190, 760, p.s, p.a, () => {
+    ctx.translate(0, 26);
     // customer
     circle(ctx, 154, 858, 40, '#DCE4F4');
     ctx.beginPath();
@@ -506,8 +545,8 @@ function memoryBubble(ctx, t, q) {
 function scene3(ctx, t, q) {
   // badge
   const headT = q.lampon - 0.04;
-  const b = pop(t, 9.3);
-  const gone = prog(t, headT - 0.1, 0.18);
+  const b = pop(t, q.s3 + 0.08);
+  const gone = prog(t, headT - 0.24, 0.18); // fully gone before the headline pops in
   if (b.a > 0 && gone < 1) {
     at(ctx, 540, 372, b.s * (1 - 0.2 * gone), b.a * (1 - gone), () => {
       shadow(ctx, 30, 10);
@@ -521,20 +560,15 @@ function scene3(ctx, t, q) {
 }
 
 function lessonHeadline(ctx, t, q) {
-  // headline: the lesson
-  const headT = q.lampon - 0.04;
-  const h1 = pop(t, headT);
-  at(ctx, 540, 330, h1.s, h1.a, () => {
-    text(ctx, 'Feature নয়,', 540, 352, { size: 96, color: '#B4C0D8' });
-    const fw = textWidth(ctx, 'Feature', 96), all = textWidth(ctx, 'Feature নয়,', 96);
-    const sx = 540 - all / 2;
-    const strike = outCubic(prog(t, headT + 0.22, 0.24));
-    if (strike > 0) line(ctx, [[sx - 8, 324], [sx - 8 + (fw + 16) * strike, 316]], C.amber, 11);
+  // headline: the lesson. Cyan = the feature, amber = the story, matching the two tags below.
+  const h1 = pop(t, q.lampon - 0.04);
+  at(ctx, 540, 280, h1.s, h1.a, () => {
+    segments(ctx, [['ফিচার', C.cyan], ['কে', C.text]], 540, 312, 108);
   });
   const h2 = pop(t, q.story - 0.05, 0.36);
-  at(ctx, 540, 456, h2.s, h2.a, () => {
+  at(ctx, 540, 406, h2.s, h2.a, () => {
     shadow(ctx, 36, 0, hexA(C.amber, 0.4));
-    text(ctx, 'Story বলুন!', 540, 496, { size: 138, color: C.amber });
+    text(ctx, 'গল্পে বোঝান!', 540, 448, { size: 134, color: C.amber });
     noShadow(ctx);
   });
 }
@@ -548,13 +582,21 @@ function lessonBody(ctx, t, q) {
     ctx.globalAlpha = p;
     storyRoom(ctx, t, q);
     ctx.restore();
+  }
+  lessonOverlays(ctx, t, q);
+}
+
+// what sits on top of the story picture; it fades away when the picture moves into the phone
+function lessonOverlays(ctx, t, q) {
+  if (t >= q.lampon - 0.02) {
     storyCaption(ctx, t, q);
     memoryBubble(ctx, t, q);
   }
+  featureTag(ctx, t, q);
 }
 
 // ---------------------------------------------------------------- scene 4: CTA
-const PHONE = { x: 108, y: 560, w: 440, h: 640 };
+const PHONE = { x: 108, y: 600, w: 440, h: 640 };
 
 function phoneScreen(ctx, t, q, off) {
   const { x, y, w } = PHONE;
@@ -562,30 +604,13 @@ function phoneScreen(ctx, t, q, off) {
   circle(ctx, x + 62, y + 96, 25, C.cyan);
   box(ctx, x + 100, y + 76, 160, 15, 7, '#5D6D8F');
   box(ctx, x + 100, y + 103, 104, 13, 6, '#3A4866');
-  // product picture
+  // the product picture, the same story as above, with a slow push-in
   const ix = x + 28, iy = y + 140, iw = w - 56, ih = 356;
-  const steps = [q.swap, q.swap + 0.32, q.swap + 0.64];
-  const idx = steps.filter((s) => t >= s).length;
-  const since = idx ? t - steps[idx - 1] : 1;
-  box(ctx, ix, iy, iw, ih, 26, idx === 3 ? '#101B33' : '#1D2B49');
+  const z = 1 + 0.09 * prog(t, q.toPhone + 0.5, 3.8);
   ctx.save();
   rr(ctx, ix, iy, iw, ih, 26);
   ctx.clip();
-  const slide = (1 - outCubic(clamp(since / 0.2))) * 120;
-  const cx = ix + iw / 2 + slide;
-  if (idx === 0) {
-    ctx.drawImage(off.room, 190, 640, 620, 560, ix - 1, iy - 2, iw + 2, ih + 4);
-  } else if (idx === 1) {
-    A.jar(ctx, cx, iy + 320, 290);
-  } else if (idx === 2) {
-    A.bag(ctx, cx, iy + 310, 320);
-  } else {
-    ctx.setLineDash([22, 16]);
-    box(ctx, cx - 140, iy + 40, 280, 276, 30, null, C.amber, 6);
-    ctx.setLineDash([]);
-    text(ctx, '?', cx, iy + 196, { size: 160, color: C.amber });
-    text(ctx, 'আপনার পণ্য', cx, iy + 278, { size: 46 });
-  }
+  ctx.drawImage(off.room, 206 + (620 - 620 / z) / 2, 640 + (560 - 560 / z) / 2, 620 / z, 560 / z, ix - 1, iy - 2, iw + 2, ih + 4);
   ctx.restore();
   // reactions + caption lines
   A.heart(ctx, x + 56, y + 534, 36, '#C9D4EC');
@@ -597,13 +622,13 @@ function phoneScreen(ctx, t, q, off) {
 }
 
 function scene4(ctx, t, q, off) {
-  // question headline
-  const h = pop(t, 14.98, 0.36);
+  // the only question on the closing screen
+  const h = pop(t, q.toPhone + 0.26, 0.36);
   const beat = 1 + 0.07 * (t >= q.question ? Math.sin(Math.PI * prog(t, q.question, 0.36)) : 0);
-  at(ctx, 540, 420, h.s * beat, h.a, () => {
-    text(ctx, 'আপনার পণ্যের', 540, 346, { size: 102 });
+  at(ctx, 540, 440, h.s * beat, h.a, () => {
+    text(ctx, 'আপনার পণ্যের', 540, 360, { size: 112 });
     shadow(ctx, 36, 0, hexA(C.amber, 0.4));
-    text(ctx, 'গল্প কী?', 540, 492, { size: 144, color: C.amber });
+    text(ctx, 'গল্প কী?', 540, 530, { size: 166, color: C.amber });
     noShadow(ctx);
   });
 
@@ -621,32 +646,38 @@ function scene4(ctx, t, q, off) {
     ctx.globalAlpha = 1 - prog(t, q.toPhone + 0.36, 0.14);
     rr(ctx, lerp(from.x, to.x, m), lerp(from.y, to.y, m), lerp(from.w, to.w, m), lerp(from.h, to.h, m), lerp(40, 26, m));
     ctx.clip();
-    ctx.drawImage(off.full,
-      lerp(from.x, 190, m), lerp(from.y, 640, m), lerp(from.w, 620, m), lerp(from.h, 570, m),
+    ctx.drawImage(off.room,
+      lerp(from.x, 206, m), lerp(from.y, 640, m), lerp(from.w, 620, m), lerp(from.h, 570, m),
       lerp(from.x, to.x, m), lerp(from.y, to.y, m), lerp(from.w, to.w, m), lerp(from.h, to.h, m));
     ctx.restore();
   } else {
     A.phone(ctx, x, y, w, ph, () => phoneScreen(ctx, t, q, off));
   }
+  const leaving = 1 - prog(t, q.toPhone, 0.2);
+  if (leaving > 0) {
+    ctx.save();
+    ctx.globalAlpha *= leaving;
+    lessonOverlays(ctx, t, q);
+    ctx.restore();
+  }
 
   // story bubble beside the phone
   const bp = pop(t, q.bubble, 0.36);
-  at(ctx, 600, 760, bp.s, bp.a, () => {
+  at(ctx, 600, 800, bp.s, bp.a, () => {
     shadow(ctx, 40, 16);
-    box(ctx, 600, 598, 408, 244, 56, '#FFF6E2');
+    box(ctx, 600, 640, 380, 248, 56, '#FFF6E2');
     noShadow(ctx);
     ctx.beginPath();
-    ctx.moveTo(606, 748);
-    ctx.lineTo(562, 808);
-    ctx.lineTo(668, 806);
+    ctx.moveTo(606, 790);
+    ctx.lineTo(562, 850);
+    ctx.lineTo(668, 848);
     ctx.closePath();
     ctx.fillStyle = '#FFF6E2';
     ctx.fill();
-    A.openBook(ctx, 696, 708, 112, '#B45A06');
-    text(ctx, 'গল্প', 866, 730, { size: 84, color: C.ink });
+    A.openBook(ctx, 790, 742, 176, '#B45A06');
     for (let i = 0; i < 3; i++) {
       const up = Math.max(0, Math.sin(t * 7 - i * 0.8)) * 12;
-      circle(ctx, 768 + i * 38, 792 - up, 11, '#B45A06');
+      circle(ctx, 752 + i * 38, 846 - up, 11, '#B45A06');
     }
   });
 
@@ -655,15 +686,15 @@ function scene4(ctx, t, q, off) {
   if (cp.a > 0) {
     for (let i = 0; i < 2; i++) {
       const p = ((t - q.comment) * 0.95 + i * 0.5) % 1;
-      circle(ctx, 800, 1050, 104 + p * 86, null, hexA(C.amber, 0.55 * (1 - p)), 6);
+      circle(ctx, 790, 1096, 104 + p * 86, null, hexA(C.amber, 0.55 * (1 - p)), 6);
     }
-    at(ctx, 800, 1050, cp.s * (1 + 0.035 * Math.sin((t - q.comment) * 7)), cp.a, () => A.commentIcon(ctx, 800, 1050, 108));
+    at(ctx, 790, 1096, cp.s * (1 + 0.035 * Math.sin((t - q.comment) * 7)), cp.a, () => A.commentIcon(ctx, 790, 1096, 110));
   }
   // the agent pops up and points at it
   const rp = prog(t, q.bot, 0.4);
   if (rp > 0) {
-    const rx = lerp(1150, 950, outBack(rp, 1.4));
-    A.robot(ctx, rx, 912, 90, t, { mood: 'happy', armL: 0.95 + 0.12 * Math.sin(t * 10), armR: -0.6, lean: -0.1, seed: 4 });
+    const rx = lerp(1150, 934, outBack(rp, 1.4));
+    A.robot(ctx, rx, 958, 90, t, { mood: 'happy', armL: 0.95 + 0.12 * Math.sin(t * 10), armR: -0.6, lean: -0.1, seed: 4 });
   }
 }
 

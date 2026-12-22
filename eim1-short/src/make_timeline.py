@@ -1,8 +1,10 @@
 """Build the timeline that both the renderer and the audio mixer read.
 
 Word times are relative to each voice file (measured with Whisper-small word timestamps and
-checked against the pauses in the waveform). The global time of a word is its file time plus
-the line's start offset, so subtitles, visual cues and sound effects stay locked to the voice.
+checked against the pauses in the waveform). EDITS lists the silence removed from a file and
+its speed; make_audio.py applies the same edits to the sound. The global time of a word is its
+edited file time plus the line's start offset, so subtitles, visual cues and sound effects stay
+locked to the voice.
 
 Writes build/timeline.json and output/subtitles.srt
 """
@@ -10,7 +12,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DURATION = 19.3
+DURATION = 18.0
 
 LINES = {
     "l1": [("চিপের", .05, .42), ("কাজ", .42, .66), ("করতে", .66, 1.02), ("গিয়ে", 1.02, 1.42),
@@ -35,15 +37,31 @@ CHUNKS = {
 HIGHLIGHT = {"AI", "বিয়ের", "জগৎ!", "গান-কবিতা", "গল্পে", "মনে", "রাখে!"}
 
 FILES = {"l1": "1ST", "l2": "2ST", "l3": "3RD", "l4": "4RTH"}
-STARTS = {"l1": 0.12, "l2": 3.70, "l3": 9.38, "l4": 15.15}
+STARTS = {"l1": 0.0, "l2": 3.22, "l3": 8.32, "l4": 13.98}
+# The news part (lines 1-2) is tightened: a shorter breath after "পরীক্ষায়," and a 5% faster read
+# (pitch unchanged). No word is cut.
+EDITS = {
+    "l1": {"cuts": [], "tempo": 1.05},
+    "l2": {"cuts": [(1.56, 1.76)], "tempo": 1.05},
+}
+# scene changes: the story, the lesson and the call to action
+S2, S3, S4 = 3.21, 8.18, 13.66
+
+
+def edited(line, t):
+    """Time inside the edited voice line for a time in the original file."""
+    e = EDITS.get(line, {"cuts": [], "tempo": 1.0})
+    removed = sum(max(0.0, min(t, b) - a) for a, b in e["cuts"])
+    return (t - removed) / e["tempo"]
 
 
 def build():
     words, vo, subs = {}, [], []
     for key in ("l1", "l2", "l3", "l4"):
         base = STARTS[key]
-        words[key] = [{"w": w, "t0": round(base + a, 3), "t1": round(base + b, 3)} for w, a, b in LINES[key]]
-        vo.append({"file": f"audio/source/{FILES[key]}.mp3", "start": base, "line": key})
+        words[key] = [{"w": w, "t0": round(base + edited(key, a), 3), "t1": round(base + edited(key, b), 3)}
+                      for w, a, b in LINES[key]]
+        vo.append({"file": f"audio/source/{FILES[key]}.mp3", "start": base, "line": key, **EDITS.get(key, {})})
         spans = CHUNKS[key]
         for i, (a, b) in enumerate(spans):
             t0 = max(0.0, words[key][a]["t0"] - 0.06)
@@ -58,19 +76,23 @@ def build():
     def w(line, i, key="t0"):
         return words[line][i][key]
 
-    gaan = w("l2", 7)
+    chip, gaan, card = w("l2", 2), w("l2", 7), w("l3", 0)
+    asked = w("l4", 4, "t1")
     cues = {
+        "s2": S2, "s3": S3, "toPhone": S4,
         "ai": w("l1", 4), "wedding": round(w("l1", 6) - 0.12, 3),
-        "chip": w("l2", 2), "gaan": gaan, "kobita": round(gaan + 0.34, 3), "biye": round(w("l2", -1) - 0.30, 3),
-        "card": w("l3", 0), "feat1": round(w("l3", 0) + 0.34, 3), "feat2": round(w("l3", 0) + 0.62, 3),
-        "feat3": round(w("l3", 0) + 0.90, 3), "price": round(w("l3", 0) + 1.18, 3),
+        "chip": chip, "job": round(chip + 0.45, 3), "gaan": gaan, "kobita": round(gaan + 0.34, 3),
+        "biye": round(w("l2", 8) - 0.08, 3),
+        "card": card, "feat1": round(card + 0.34, 3), "feat2": round(card + 0.62, 3),
+        "feat3": round(card + 0.88, 3), "price": round(card + 0.98, 3),
+        # the feature row is tagged on the card, then lifts to the top of the story picture
+        "feature": round(card + 1.08, 3), "lift": round(card + 1.40, 3),
         "powercut": w("l3", 2), "lampon": w("l3", 4), "story": w("l3", 5),
         "memory": w("l3", 8), "pin": w("l3", 9),
-        "toPhone": 14.72, "swap": w("l4", 1), "bubble": w("l4", 2), "question": round(w("l4", 4, "t1") - 0.1, 3),
-        "comment": round(w("l4", 4, "t1") + 0.22, 3), "bot": 18.35,
+        "bubble": w("l4", 1), "comment": w("l4", 3), "question": round(asked - 0.1, 3), "bot": round(asked + 0.14, 3),
     }
     tl = {"duration": DURATION,
-          "scenes": {"s1": [0, 3.56], "s2": [3.56, 9.22], "s3": [9.22, 14.72], "s4": [14.72, DURATION]},
+          "scenes": {"s1": [0, S2], "s2": [S2, S3], "s3": [S3, S4], "s4": [S4, DURATION]},
           "vo": vo, "words": words, "subs": subs, "cues": cues}
     (ROOT / "build").mkdir(exist_ok=True)
     (ROOT / "build/timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1))

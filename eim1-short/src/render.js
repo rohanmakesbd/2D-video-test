@@ -28,14 +28,9 @@ let offscreen = null;
 // static copies of the finished story picture, used when it shrinks into the phone
 function storyCopies() {
   if (offscreen) return offscreen;
-  const make = (full) => {
-    const c = createCanvas(W, H);
-    const x = c.getContext('2d');
-    if (full) S.lessonBody(x, Q.toPhone - 0.02, Q);
-    else S.storyRoom(x, Q.toPhone - 0.02, Q);
-    return c;
-  };
-  offscreen = { full: make(true), room: make(false) };
+  const room = createCanvas(W, H);
+  S.storyRoom(room.getContext('2d'), Q.toPhone - 0.02, Q);
+  offscreen = { room };
   return offscreen;
 }
 
@@ -80,6 +75,8 @@ function wipe(t, at) {
 }
 
 function subtitles(t) {
+  // no captions on the closing screen: it shows its one question only once (the SRT keeps every line)
+  if (t >= TL.scenes.s4[0]) return;
   const sub = TL.subs.find((s) => t >= s.t0 && t < s.t1);
   if (!sub) return;
   const size = 62, maxW = 780, lineH = 88;
@@ -210,7 +207,7 @@ function sheet(out, times, cols = 4) {
 function covers(dir) {
   drawFrame(0);
   savePng(main, path.join(dir, 'first_frame.png'));
-  drawFrame(3.2, { captions: false, shift: 170 });
+  drawFrame(Q.wedding + 0.8, { captions: false, shift: 170 });
   savePng(main, path.join(dir, 'thumbnail.png'));
 }
 
