@@ -10,4 +10,5 @@ node src/render.mjs
 mkdir -p output
 "$FFMPEG" -y -hide_banner -loglevel error -i build/video.mp4 -i build/audio.wav \
   -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart -shortest output/coke-short.mp4
+"$FFMPEG" -y -hide_banner -loglevel error -ss 0.7 -i output/coke-short.mp4 -frames:v 1 -q:v 3 -update 1 output/poster.jpg
 echo "done: output/coke-short.mp4"

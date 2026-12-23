@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "bash scripts/build.sh",
+    "view": "node scripts/player.mjs",
     "voice": "node src/voice.mjs"
   },
   "keywords": [],

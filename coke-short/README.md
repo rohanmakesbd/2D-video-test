@@ -8,6 +8,7 @@
 npm ci --ignore-scripts          # without the flag, onnxruntime's install script tries an extra download
 pip install -r requirements.txt
 npm run build                    # frames, soundtrack, final MP4 (about 2 minutes on 2 cores)
+npm run view                     # player page with download and copy-ready text, port 4173
 ```
 
 To regenerate the voice-over (the lines are in `src/voice.mjs`): `bash scripts/fetch-model.sh && npm run voice`, then build.
