@@ -1,0 +1,20 @@
+{
+  "name": "coke-short",
+  "version": "1.0.0",
+  "description": "Coca-Cola AI ad Short (2D, 1080x1920, 60fps)",
+  "main": "index.js",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "voice": "node src/voice.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "espeak-phonemizer": "^0.2.0",
+    "onnxruntime-node": "^1.31.1"
+  }
+}
