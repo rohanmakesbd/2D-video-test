@@ -1,17 +1,17 @@
 # Coca-Cola AI ad Short (Bengali)
 
-18.8 s, 1080×1920, 60 fps. Final video: `output/coke-short.mp4`. Title and description to paste: `upload.txt`.
+19.2 s, 1080×1920, 60 fps. Final video: `output/coke-short.mp4`. Title and description to paste: `upload.txt`.
 
 ## Build
 
 ```sh
-npm ci --ignore-scripts          # without the flag, onnxruntime's install script tries an extra download
+npm ci
 pip install -r requirements.txt
 npm run build                    # frames, soundtrack, final MP4 (about 2 minutes on 2 cores)
 npm run view                     # player page with download and copy-ready text, port 4173
 ```
 
-To regenerate the voice-over (the lines are in `src/voice.mjs`): `bash scripts/fetch-model.sh && npm run voice`, then build.
+The voice-over is one recorded take, `audio/source/gemini-voice.wav`. `npm run voice` cuts it into the six lines in `audio/voice/`; then build. The cut points and word times are listed in `src/voice.mjs`, so a new take needs new numbers there.
 `node src/render.mjs --still 3,9.2` draws single frames into `build/stills/`.
 
 Scenes are in `src/scenes.mjs`, drawings in `src/art.mjs`, word-synced cues in `src/timeline.mjs`, sound in `src/mix.py`.
@@ -29,8 +29,6 @@ All pictures are original drawings labelled as examples. No Coca-Cola logos, foo
 
 ## Credits and licences
 
-- **Voice:** [Tiny Swara](https://github.com/Xeven777/tiny-swara-gh), Apache-2.0. Its README says it is "intended for research and personal projects".
-- **Voice training data:** [AI4Bharat Rasa](https://huggingface.co/datasets/ai4bharat/Rasa), CC BY 4.0 (Varadhan et al., INTERSPEECH 2024). Credit it when you publish.
-- **Phonemizer:** `espeak-phonemizer` (eSpeak NG), GPL-3.0-only. Used only to generate the voice files.
+- **Voice:** AI speech the channel owner generated with Gemini text-to-speech in [Google AI Studio](https://aistudio.google.com/generate-speech). The [terms](https://aistudio.google.com/docs/terms) say Google won't claim ownership of generated content; they contain no explicit commercial-use grant.
 - **Font:** Anek Bangla, SIL OFL 1.1 (`assets/fonts/OFL-AnekBangla.txt`).
 - **Music and sound effects:** synthesized by `src/mix.py`.

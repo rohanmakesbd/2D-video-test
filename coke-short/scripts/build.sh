@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full build: frames -> soundtrack -> output/coke-short.mp4
-#   npm install --ignore-scripts && pip install -r requirements.txt && npm run build
+#   npm ci && pip install -r requirements.txt && npm run build
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PYTHON="${PYTHON:-python3}"

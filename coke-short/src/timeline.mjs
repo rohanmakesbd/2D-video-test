@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const timing = JSON.parse(readFileSync(path.join(ROOT, 'audio', 'voice', 'timing.json'), 'utf8'));
 
 const LEAD = 0.04;
-const GAPS = [0.1, 0.16, 0.14, 0.22, 0.12]; // silence between script lines
+const GAPS = [0.1, 0.16, 0.14, 0.55, 0.12]; // silence between script lines
 const TAIL = 0.45;
 
 let clock = LEAD;
@@ -36,9 +36,9 @@ export const cue = {
   ten: w(1, 5).start,
   times: w(1, 6).start,
   year: lines[2].start - 0.06,
-  noAI: w(2, 2).start,
-  humans: w(2, 5).start,
-  people: w(2, 6).start,
+  noAI: w(2, 3).start,
+  humans: w(2, 6).start,
+  people: w(2, 7).start,
   bye: lines[3].start - 0.06,
   company: w(3, 2).start,
   no: w(3, 4).start,
@@ -55,14 +55,14 @@ export const cue = {
 // Ten wheel changes, speeding up so the tenth lands on "বার".
 export const wheelChanges = [
   cue.wheels + 0.03, cue.changing, cue.changing + 0.2, cue.changing + 0.37, cue.changing + 0.52,
-  cue.ten - 0.06, cue.ten + 0.05, cue.ten + 0.15, cue.ten + 0.24, cue.times,
+  cue.ten - 0.13, cue.ten + 0.01, cue.ten + 0.13, cue.ten + 0.25, cue.times,
 ];
 
 // Captions: 2–3 words each, showing the word being spoken.
 const GROUPS = [
   [[0, 1], [2, 3, 4], [5, 6], [7]],
   [[0, 1], [2, 3, 4], [5, 6]],
-  [[0, 1], [2, 3, 4], [5, 6]],
+  [[0, 1, 2], [3, 4, 5], [6, 7]],
   [[0, 1], [2, 3]], // "না!" is shown as giant text instead
   [[0, 1], [2, 3], [4, 5], [6, 7, 8]],
   [[0, 1, 2], [3, 4]],

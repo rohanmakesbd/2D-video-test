@@ -477,7 +477,7 @@ function scene4(ctx, t) {
   if (no) {
     const s = lerp(3, 1, E.in(span(t, cue.no, cue.no + 0.09)));
     at(ctx, 540 + sx, 545 + sy, s, () => text(ctx, 'না!', 0, 0, { size: 500, color: '#ffd60a', stroke: '#000', lw: 52, drop: '#000' }), -0.04);
-    at(ctx, 540, 1345, pop(t, cue.no + 0.1), () => pill(ctx, 'ব্রিটেনে এবারও AI ট্রাক!', 0, 0, { size: 78, font: 'AnekX', fill: '#000d' }));
+    at(ctx, 540, 1345, pop(t, cue.no + 0.03), () => pill(ctx, 'ব্রিটেনে এবারও AI ট্রাক!', 0, 0, { size: 78, font: 'AnekX', fill: '#000d' }));
     flash(ctx, t, cue.no, 0.2);
   }
   yearChip(ctx, '২০২৬', t, cue.bye - 0.3);

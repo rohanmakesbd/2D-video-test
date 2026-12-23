@@ -5,7 +5,6 @@
 ২০২৫ সালে কোকা-কোলার AI বিজ্ঞাপন নিয়ে ট্রল হয়েছিল। ২০২৬-এ আমেরিকার নতুন বিজ্ঞাপন "Enjoy Joy" বানানো হয়েছে আসল মানুষ দিয়ে, তবে ব্রিটেনে AI ট্রাক আবার ফিরেছে।
 ভিডিওর ছবিগুলো আঁকা উদাহরণ, আসল বিজ্ঞাপনের ফুটেজ নয়।
 
-Voice: Tiny Swara text-to-speech (Apache-2.0) github.com/Xeven777/tiny-swara-gh
-Trained on AI4Bharat Rasa (CC BY 4.0) huggingface.co/datasets/ai4bharat/Rasa
+ভয়েস: AI (Google Gemini টেক্সট-টু-স্পিচ)
 
 #shorts #AI #CocaCola

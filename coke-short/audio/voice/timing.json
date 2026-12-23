@@ -1,245 +1,250 @@
 {
- "voice": "tiny-swara BM",
+ "voice": "Gemini TTS",
  "sampleRate": 24000,
  "lines": [
   {
    "file": "line1.wav",
-   "duration": 3.617,
+   "duration": 3.5,
    "words": [
     {
      "text": "সত্তর",
-     "start": 0.015,
-     "end": 0.484
+     "start": 0,
+     "end": 0.55
     },
     {
      "text": "হাজার",
-     "start": 0.484,
-     "end": 0.836
+     "start": 0.55,
+     "end": 0.93
     },
     {
      "text": "এআই",
-     "start": 0.836,
-     "end": 1.178
+     "start": 0.93,
+     "end": 1.27
     },
     {
      "text": "ক্লিপ",
-     "start": 1.178,
-     "end": 1.466
+     "start": 1.27,
+     "end": 1.53
     },
     {
      "text": "বানিয়েও…",
-     "start": 1.466,
-     "end": 1.871
+     "start": 1.53,
+     "end": 1.98
     },
     {
      "text": "কোকা-কোলার",
-     "start": 2.076,
-     "end": 2.705
+     "start": 2.12,
+     "end": 2.63
     },
     {
      "text": "বিজ্ঞাপন",
-     "start": 2.705,
-     "end": 3.239
+     "start": 2.63,
+     "end": 3.11
     },
     {
      "text": "ট্রল!",
-     "start": 3.239,
-     "end": 3.527
+     "start": 3.11,
+     "end": 3.45
     }
    ]
   },
   {
    "file": "line2.wav",
-   "duration": 2.806,
+   "duration": 2.92,
    "words": [
     {
      "text": "ষাট",
-     "start": 0.015,
-     "end": 0.346
+     "start": 0.02,
+     "end": 0.33
     },
     {
      "text": "সেকেন্ডে",
-     "start": 0.346,
-     "end": 0.815
+     "start": 0.33,
+     "end": 0.81
     },
     {
      "text": "ট্রাকের",
-     "start": 0.815,
-     "end": 1.156
+     "start": 0.81,
+     "end": 1.06
     },
     {
      "text": "চাকা",
-     "start": 1.156,
-     "end": 1.455
+     "start": 1.06,
+     "end": 1.28
     },
     {
      "text": "বদলেছে…",
-     "start": 1.455,
-     "end": 1.935
+     "start": 1.28,
+     "end": 1.78
     },
     {
      "text": "দশ",
-     "start": 2.14,
-     "end": 2.471
+     "start": 2.1,
+     "end": 2.51
     },
     {
      "text": "বার!",
-     "start": 2.471,
-     "end": 2.716
+     "start": 2.51,
+     "end": 2.88
     }
    ]
   },
   {
    "file": "line3.wav",
-   "duration": 2.742,
+   "duration": 3.52,
    "words": [
     {
      "text": "আর",
-     "start": 0.015,
-     "end": 0.175
+     "start": 0.01,
+     "end": 0.16
     },
     {
-     "text": "এবার?",
-     "start": 0.175,
-     "end": 0.442
+     "text": "এবার",
+     "start": 0.16,
+     "end": 0.44
+    },
+    {
+     "text": "আমেরিকায়?",
+     "start": 0.44,
+     "end": 0.98
     },
     {
      "text": "এআই-এর",
-     "start": 0.687,
-     "end": 1.103
+     "start": 1.2,
+     "end": 1.64
     },
     {
      "text": "বানানো",
-     "start": 1.103,
-     "end": 1.465
+     "start": 1.64,
+     "end": 1.98
     },
     {
      "text": "নয়…",
-     "start": 1.465,
-     "end": 1.668
+     "start": 1.98,
+     "end": 2.23
     },
     {
      "text": "আসল",
-     "start": 1.873,
-     "end": 2.257
+     "start": 2.41,
+     "end": 2.79
     },
     {
      "text": "মানুষ!",
-     "start": 2.257,
-     "end": 2.652
+     "start": 2.79,
+     "end": 3.47
     }
    ]
   },
   {
    "file": "line4.wav",
-   "duration": 2.864,
+   "duration": 2.3,
    "words": [
     {
      "text": "এআই-কে",
-     "start": 0.015,
-     "end": 0.399
+     "start": 0.03,
+     "end": 0.41
     },
     {
      "text": "বিদায়?",
-     "start": 0.399,
-     "end": 0.762
+     "start": 0.41,
+     "end": 0.73
     },
     {
      "text": "কোম্পানি",
-     "start": 1.007,
-     "end": 1.476
+     "start": 0.95,
+     "end": 1.25
     },
     {
      "text": "বলছে…",
-     "start": 1.476,
-     "end": 1.828
+     "start": 1.25,
+     "end": 1.58
     },
     {
      "text": "না!",
-     "start": 2.433,
-     "end": 2.774
+     "start": 2,
+     "end": 2.25
     }
    ]
   },
   {
    "file": "line5.wav",
-   "duration": 3.741,
+   "duration": 3.43,
    "words": [
     {
      "text": "আপনার",
-     "start": 0.015,
-     "end": 0.346
+     "start": 0.03,
+     "end": 0.4
     },
     {
      "text": "দোকানে?",
-     "start": 0.346,
-     "end": 0.708
+     "start": 0.4,
+     "end": 0.88
     },
     {
      "text": "পণ্যের",
-     "start": 0.953,
-     "end": 1.359
+     "start": 1.1,
+     "end": 1.5
     },
     {
      "text": "ছবি",
-     "start": 1.359,
-     "end": 1.7
+     "start": 1.5,
+     "end": 1.74
     },
     {
      "text": "নিজে",
-     "start": 1.7,
-     "end": 1.988
+     "start": 1.74,
+     "end": 1.97
     },
     {
      "text": "তুলুন,",
-     "start": 1.988,
-     "end": 2.425
+     "start": 1.97,
+     "end": 2.25
     },
     {
      "text": "ক্যাপশন",
-     "start": 2.606,
-     "end": 3.054
+     "start": 2.4,
+     "end": 2.77
     },
     {
      "text": "লিখুক",
-     "start": 3.054,
-     "end": 3.352
+     "start": 2.77,
+     "end": 3.06
     },
     {
      "text": "এআই।",
-     "start": 3.352,
-     "end": 3.651
+     "start": 3.06,
+     "end": 3.37
     }
    ]
   },
   {
    "file": "line6.wav",
-   "duration": 1.833,
+   "duration": 1.94,
    "words": [
     {
      "text": "এআই",
-     "start": 0.015,
-     "end": 0.303
+     "start": 0.03,
+     "end": 0.41
     },
     {
      "text": "ছবি",
-     "start": 0.303,
-     "end": 0.623
+     "start": 0.41,
+     "end": 0.7
     },
     {
      "text": "দেখে",
-     "start": 0.623,
-     "end": 0.868
+     "start": 0.7,
+     "end": 1.08
     },
     {
      "text": "ঠকেছেন",
-     "start": 0.868,
-     "end": 1.316
+     "start": 1.2,
+     "end": 1.61
     },
     {
      "text": "কখনো?",
-     "start": 1.316,
-     "end": 1.743
+     "start": 1.61,
+     "end": 1.91
     }
    ]
   }

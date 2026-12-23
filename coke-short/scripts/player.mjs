@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DURATION } from '../src/timeline.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const VIDEO = path.join(ROOT, 'output', 'coke-short.mp4');
@@ -43,7 +44,7 @@ function page() {
 <body>
 <main>
   <video src="video.mp4?v=${version}" poster="poster.jpg?v=${version}" controls loop playsinline preload="auto"></video>
-  <p class="meta">১৮.৮ সেকেন্ড · ১০৮০×১৯২০ · ৬০ fps · সাউন্ড অন রাখুন</p>
+  <p class="meta">${DURATION.toFixed(1).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d])} সেকেন্ড · ১০৮০×১৯২০ · ৬০ fps · সাউন্ড অন রাখুন</p>
   <a class="btn primary" href="download" download="coke-short.mp4">⬇ ভিডিও ডাউনলোড করুন</a>
   <section>
     <h2>টাইটেল</h2>
