@@ -31,5 +31,5 @@ All pictures are original drawings labelled as examples. No Coca-Cola logos, foo
 - **Voice:** [Tiny Swara](https://github.com/Xeven777/tiny-swara-gh), Apache-2.0. Its README says it is "intended for research and personal projects".
 - **Voice training data:** [AI4Bharat Rasa](https://huggingface.co/datasets/ai4bharat/Rasa), CC BY 4.0 (Varadhan et al., INTERSPEECH 2024). Credit it when you publish.
 - **Phonemizer:** `espeak-phonemizer` (eSpeak NG), GPL-3.0-only. Used only to generate the voice files.
-- **Font:** Anek Bangla, SIL OFL 1.1 (`assets/fonts/OFL.txt`).
+- **Font:** Anek Bangla, SIL OFL 1.1 (`assets/fonts/OFL-AnekBangla.txt`).
 - **Music and sound effects:** synthesized by `src/mix.py`.
