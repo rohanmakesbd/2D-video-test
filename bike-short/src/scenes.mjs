@@ -191,8 +191,8 @@ function scene2(ctx, t) {
     const zy = (v) => 700 + (v - 700) * zoom;
     ring(ctx, zx(444), zy(522), 100 * found, t * 60);
   }
-  at(ctx, 540, 1062, pop(t, cue.meta - 0.02, 0.26), () => {
-    chip(ctx, 'দোকানের দাবি: মেটার AI টুল', 0, 0, { size: 44, fill: C.teal, border: null, icon: C.paper });
+  at(ctx, 540, 1074, pop(t, cue.meta - 0.02, 0.26), () => {
+    chip(ctx, 'দোকানের দাবি', 0, 0, { size: 44, fill: C.teal, border: null, icon: C.paper });
   });
 }
 
@@ -379,10 +379,10 @@ function scene6(ctx, t) {
   const born = [cue.these, cue.options, cue.ever];
   ROWS.forEach((label, i) => {
     const p = E.back(span(t, born[i] - 0.06, born[i] + 0.2));
-    const cy = 660 + i * 148;
+    const cy = 700 + i * 152;
     const settle = E.out(span(t, born[i] - 0.06, born[i] + 0.14));
     ctx.save();
-    ctx.globalAlpha *= 0.35 + 0.65 * settle;
+    ctx.globalAlpha *= 0.52 + 0.48 * settle;
     at(ctx, 540, cy, lerp(0.94, 1, p), () => {
       shadowed(ctx, () => rr(ctx, -430, -62, 860, 124, 30, C.paper), { blur: 34, dy: 14 });
       toggle(ctx, -350, 0, 1);
@@ -442,11 +442,11 @@ function put(ctx, img, { alpha = 1, z = 1, x = 0, y = 0 } = {}) {
 function compose(ctx, kind, p, a, b) {
   const k = E.io(p);
   if (kind === 'zoom') {
-    put(ctx, a, { alpha: 1 - span(p, 0.08, 0.52), z: 1 + 0.4 * E.in(span(p, 0, 0.55)) });
-    put(ctx, b, { alpha: span(p, 0.46, 0.8), z: 0.86 + 0.14 * E.out(span(p, 0.46, 1)) });
+    put(ctx, a, { alpha: 1 - span(p, 0.16, 0.84), z: 1 + 0.4 * E.in(span(p, 0.16, 0.84)) });
+    put(ctx, b, { alpha: span(p, 0.16, 0.84), z: 0.86 + 0.14 * E.out(span(p, 0.16, 0.86)) });
   } else if (kind === 'up') {
-    put(ctx, a, { y: -k * H * 0.36, alpha: 1 - span(p, 0.1, 0.65) });
-    put(ctx, b, { y: (1 - k) * H * 0.36, alpha: span(p, 0.3, 0.75) });
+    put(ctx, a, { y: -k * H * 0.36, alpha: 1 - span(p, 0.16, 0.86) });
+    put(ctx, b, { y: (1 - k) * H * 0.36, alpha: span(p, 0.16, 0.86) });
   } else {
     put(ctx, a, { x: -k * W });
     put(ctx, b, { x: (1 - k) * W });
