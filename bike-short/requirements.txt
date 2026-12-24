@@ -1,5 +1,0 @@
-numpy
-scipy
-soundfile
-pyloudnorm
-imageio-ffmpeg
