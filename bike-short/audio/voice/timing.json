@@ -1,261 +1,268 @@
 {
- "draft": true,
+ "source": "audio/source/take-1223-2224.wav",
  "lines": [
   {
-   "file": null,
-   "duration": 2.6,
+   "file": "line1.wav",
+   "duration": 2.77,
    "words": [
     {
      "text": "এআই-এর",
-     "start": 0,
-     "end": 0.622
+     "start": 0.0,
+     "end": 0.808
     },
     {
      "text": "ভুলে",
-     "start": 0.622,
-     "end": 0.961
+     "start": 0.808,
+     "end": 1.178
     },
     {
      "text": "বিজ্ঞাপনে",
-     "start": 0.961,
-     "end": 1.488
+     "start": 1.178,
+     "end": 1.881
     },
     {
      "text": "দুই",
-     "start": 1.488,
-     "end": 1.828
+     "start": 1.881,
+     "end": 2.147
     },
     {
      "text": "সেট",
-     "start": 1.828,
-     "end": 2.167
+     "start": 2.147,
+     "end": 2.284
     },
     {
      "text": "হ্যান্ডেল!",
-     "start": 2.167,
-     "end": 2.6
+     "start": 2.284,
+     "end": 2.68
     }
    ]
   },
   {
-   "file": null,
-   "duration": 3.2,
+   "file": "line2.wav",
+   "duration": 3.39,
    "words": [
     {
      "text": "আমেরিকার",
-     "start": 0,
-     "end": 0.51
+     "start": 0.04,
+     "end": 0.675
     },
     {
      "text": "একটা",
-     "start": 0.51,
-     "end": 0.866
+     "start": 0.675,
+     "end": 0.954
     },
     {
      "text": "দোকান",
-     "start": 0.866,
-     "end": 1.222
+     "start": 0.954,
+     "end": 1.189
     },
     {
      "text": "বলছে,",
-     "start": 1.222,
-     "end": 1.577
+     "start": 1.189,
+     "end": 1.795
     },
     {
      "text": "ছবিটা",
-     "start": 1.777,
-     "end": 2.133
+     "start": 1.795,
+     "end": 2.072
     },
     {
      "text": "বদলেছে",
-     "start": 2.133,
-     "end": 2.566
+     "start": 2.072,
+     "end": 2.781
     },
     {
      "text": "মেটার",
-     "start": 2.566,
-     "end": 2.922
+     "start": 2.781,
+     "end": 3.165
     },
     {
      "text": "টুল!",
-     "start": 2.922,
-     "end": 3.2
+     "start": 3.165,
+     "end": 3.3
     }
    ]
   },
   {
-   "file": null,
-   "duration": 4.4,
+   "file": "line3.wav",
+   "duration": 5.17,
    "words": [
     {
      "text": "বুস্টে",
-     "start": 0,
-     "end": 0.315
+     "start": 0.04,
+     "end": 0.925
     },
     {
      "text": "অ্যাডভান্টেজ",
-     "start": 0.315,
-     "end": 0.98
+     "start": 0.925,
+     "end": 1.404
     },
     {
      "text": "প্লাস",
-     "start": 0.98,
-     "end": 1.295
+     "start": 1.404,
+     "end": 1.55
     },
     {
      "text": "ক্রিয়েটিভ",
-     "start": 1.295,
-     "end": 1.785
+     "start": 1.55,
+     "end": 2.009
     },
     {
      "text": "চালু",
-     "start": 1.785,
-     "end": 2.1
+     "start": 2.009,
+     "end": 2.43
     },
     {
      "text": "থাকলে,",
-     "start": 2.1,
-     "end": 2.502
+     "start": 2.43,
+     "end": 2.714
     },
     {
      "text": "এআই",
-     "start": 2.703,
-     "end": 3.105
+     "start": 2.714,
+     "end": 3.561
     },
     {
      "text": "ছবি-লেখা",
-     "start": 3.105,
-     "end": 3.595
+     "start": 3.561,
+     "end": 4.296
     },
     {
      "text": "বদলাতে",
-     "start": 3.595,
-     "end": 4.085
+     "start": 4.296,
+     "end": 4.957
     },
     {
      "text": "পারে!",
-     "start": 4.085,
-     "end": 4.4
+     "start": 4.957,
+     "end": 5.08
     }
    ]
   },
   {
-   "file": null,
-   "duration": 2.3,
-   "words": [
-    {
-     "text": "ভুল",
-     "start": 0,
-     "end": 0.353
-    },
-    {
-     "text": "গেলে...",
-     "start": 0.353,
-     "end": 0.706
-    },
-    {
-     "text": "দায়",
-     "start": 1.046,
-     "end": 1.398
-    },
-    {
-     "text": "কিন্তু",
-     "start": 1.398,
-     "end": 1.751
-    },
-    {
-     "text": "আপনার!",
-     "start": 1.751,
-     "end": 2.3
-    }
-   ]
-  },
-  {
-   "file": null,
-   "duration": 3.4,
-   "words": [
-    {
-     "text": "যে",
-     "start": 0,
-     "end": 0.227
-    },
-    {
-     "text": "বদল",
-     "start": 0.227,
-     "end": 0.628
-    },
-    {
-     "text": "চান",
-     "start": 0.628,
-     "end": 0.942
-    },
-    {
-     "text": "না,",
-     "start": 0.942,
-     "end": 1.169
-    },
-    {
-     "text": "বন্ধ",
-     "start": 1.369,
-     "end": 1.683
-    },
-    {
-     "text": "করুন।",
-     "start": 1.683,
-     "end": 2.084
-    },
-    {
-     "text": "প্রিভিউটা",
-     "start": 2.284,
-     "end": 2.772
-    },
-    {
-     "text": "দেখে",
-     "start": 2.772,
-     "end": 3.086
-    },
-    {
-     "text": "নিন।",
-     "start": 3.086,
-     "end": 3.4
-    }
-   ]
-  },
-  {
-   "file": null,
+   "file": "line4.wav",
    "duration": 2.5,
    "words": [
     {
+     "text": "ভুল",
+     "start": 0.04,
+     "end": 0.584
+    },
+    {
+     "text": "গেলে...",
+     "start": 0.584,
+     "end": 1.183
+    },
+    {
+     "text": "দায়",
+     "start": 1.183,
+     "end": 1.363
+    },
+    {
+     "text": "কিন্তু",
+     "start": 1.363,
+     "end": 1.746
+    },
+    {
+     "text": "আপনার!",
+     "start": 1.746,
+     "end": 2.41
+    }
+   ]
+  },
+  {
+   "file": "line5.wav",
+   "duration": 3.31,
+   "words": [
+    {
+     "text": "যে",
+     "start": 0.04,
+     "end": 0.257
+    },
+    {
+     "text": "বদল",
+     "start": 0.257,
+     "end": 0.583
+    },
+    {
+     "text": "চান",
+     "start": 0.583,
+     "end": 0.834
+    },
+    {
+     "text": "না,",
+     "start": 0.834,
+     "end": 1.17
+    },
+    {
+     "text": "বন্ধ",
+     "start": 1.17,
+     "end": 1.541
+    },
+    {
+     "text": "করুন।",
+     "start": 1.541,
+     "end": 2.455
+    },
+    {
+     "text": "প্রিভিউটা",
+     "start": 2.455,
+     "end": 2.801
+    },
+    {
+     "text": "দেখে",
+     "start": 2.801,
+     "end": 3.089
+    },
+    {
+     "text": "নিন।",
+     "start": 3.089,
+     "end": 3.22
+    }
+   ]
+  },
+  {
+   "file": "line6.wav",
+   "duration": 2.46,
+   "words": [
+    {
      "text": "আচ্ছা,",
-     "start": 0,
-     "end": 0.28
+     "start": 0.04,
+     "end": 0.785
     },
     {
      "text": "এই",
-     "start": 0.48,
-     "end": 0.759
+     "start": 0.785,
+     "end": 1.13
     },
     {
      "text": "অপশনগুলো",
-     "start": 0.759,
-     "end": 1.35
+     "start": 1.13,
+     "end": 1.541
     },
     {
      "text": "কখনো",
-     "start": 1.35,
-     "end": 1.707
+     "start": 1.541,
+     "end": 1.885
     },
     {
      "text": "খেয়াল",
-     "start": 1.707,
-     "end": 2.065
+     "start": 1.885,
+     "end": 2.181
     },
     {
      "text": "করেছেন?",
-     "start": 2.065,
-     "end": 2.5
+     "start": 2.181,
+     "end": 2.37
     }
    ]
   }
+ ],
+ "gaps": [
+  0.25,
+  0.27,
+  0.3,
+  0.28,
+  0.25
  ]
 }

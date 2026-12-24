@@ -6,7 +6,7 @@
   "scripts": {
     "build": "bash scripts/build.sh",
     "draft-timing": "node scripts/draft-timing.mjs",
-    "voice": "node src/voice.mjs"
+    "voice": "python3 src/voice.py"
   },
   "keywords": [],
   "author": "",

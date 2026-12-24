@@ -354,6 +354,7 @@ def main():
     tp = true_peak_db(out)
     if tp > -1.1:
         out *= 10 ** ((-1.1 - tp) / 20)
+    out[: int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]  # no click on the hook
     out[-int(0.008 * SR):] *= np.linspace(1, 0, int(0.008 * SR))[:, None]
     sf.write(ROOT / "build" / "audio.wav", out, SR, subtype="PCM_24")
     print(f"audio: {len(out) / SR:.2f}s  {meter.integrated_loudness(out):.1f} LUFS  true peak {true_peak_db(out):.1f} dBTP")
