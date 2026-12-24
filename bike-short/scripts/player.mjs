@@ -93,6 +93,8 @@ const page = () => `<!doctype html>
   .safe { position:absolute; inset:0; border-radius:14px; pointer-events:none; display:none; }
   .safe.on { display:block; }
   .safe i { position:absolute; background:rgba(255,214,10,.16); border:1px solid rgba(255,214,10,.55); }
+  .muted { position:absolute; left:50%; top:14px; transform:translateX(-50%); background:rgba(11,13,28,.86); color:#ffd60a; border:1px solid rgba(255,214,10,.5); border-radius:999px; padding:6px 12px; font-size:13px; display:none; pointer-events:none; }
+  .muted.on { display:block; }
   .bars { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
   button, .btn { border:0; border-radius:10px; padding:9px 12px; font:inherit; font-weight:600; background:#232849; color:var(--text); cursor:pointer; }
   button:hover { background:#2c335c; }
@@ -129,13 +131,15 @@ const page = () => `<!doctype html>
 <main>
   <section>
     <div class="stage">
-      <video id="v" src="/video.mp4?${'{VER}'}" playsinline preload="auto" loop muted></video>
+      <video id="v" src="/video.mp4?${'{VER}'}" playsinline preload="auto" loop></video>
+      <div class="muted" id="muted">শব্দ বন্ধ — নিচের 🔊 বাটনে চাপ দিন</div>
       <div class="safe" id="safe"><i id="sTop"></i><i id="sBottom"></i><i id="sRight"></i><i id="sLeft"></i></div>
     </div>
     <div class="bars">
       <button id="play" class="grow">চালাও</button>
       <button id="back">−১ ফ্রেম</button>
       <button id="fwd">+১ ফ্রেম</button>
+      <button id="sound" class="on">🔊 শব্দ</button>
       <button id="speed">১×</button>
       <button id="safeBtn">সেফ এরিয়া</button>
       <button id="restart">⟲</button>
@@ -230,7 +234,7 @@ D.lines.forEach((l) => {
   const b = document.createElement('button');
   b.className = 'chip';
   b.textContent = lineNames[l.index - 1] || 'লাইন ' + bn(l.index);
-  b.onclick = () => { v.currentTime = Math.max(0, l.start - 0.05); v.play(); };
+  b.onclick = () => { v.currentTime = Math.max(0, l.start - 0.05); start(); };
   l.el = b;
   chapters.append(b);
 });
@@ -249,13 +253,39 @@ function drawSafe() {
 }
 addEventListener('resize', drawSafe);
 
+// sound
+const soundBtn = document.getElementById('sound');
+const mutedBadge = document.getElementById('muted');
+function paintSound() {
+  soundBtn.textContent = v.muted || v.volume === 0 ? '🔇 শব্দ বন্ধ' : '🔊 শব্দ';
+  soundBtn.classList.toggle('on', !v.muted && v.volume > 0);
+  mutedBadge.classList.toggle('on', v.muted || v.volume === 0);
+}
+soundBtn.onclick = () => { v.muted = !v.muted; if (!v.muted) v.volume = 1; paintSound(); };
+v.onvolumechange = paintSound;
+v.muted = false;
+v.volume = 1;
+paintSound();
+
 // controls
-const toggle = () => { v.paused ? v.play() : v.pause(); };
+function start() {
+  soundBtn.blur();
+  const p = v.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      // the browser refused sound without a gesture: play muted and say so
+      v.muted = true;
+      paintSound();
+      v.play().catch(() => {});
+    });
+  }
+}
+const toggle = () => { v.paused ? start() : v.pause(); };
 playBtn.onclick = toggle;
 v.onclick = toggle;
 v.onplay = () => { playBtn.textContent = 'থামাও'; };
 v.onpause = () => { playBtn.textContent = 'চালাও'; };
-document.getElementById('restart').onclick = () => { v.currentTime = 0; v.play(); };
+document.getElementById('restart').onclick = () => { v.currentTime = 0; start(); };
 const step = (n) => { v.pause(); v.currentTime = Math.min(D.duration, Math.max(0, v.currentTime + n / D.fps)); };
 document.getElementById('back').onclick = () => step(-1);
 document.getElementById('fwd').onclick = () => step(1);
