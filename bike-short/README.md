@@ -12,5 +12,7 @@
   from the syllable onsets it hears (`--auto` re-detects the line spans)
 - `src/mix.py`: voice chain, synthesized music and effects, -14 LUFS master
 - `scripts/draft-timing.mjs`: guessed word times, used until the recorded voice exists
+- `npm run view`: player at http://0.0.0.0:4173 — sync inspector, chapters,
+  timeline strip, safe-area overlay, copy-ready upload text
 - `SAFE=1 node src/render.mjs --sheet 0,5,10` shows the Shorts safe area
 - `upload.txt`: title, description, pinned comment
