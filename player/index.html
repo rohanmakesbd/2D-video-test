@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT Ads — Short</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; background: #07090d; color: #f5f8fb;
+    font-family: "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 16px 40px;
+  }
+  h1 { font-size: 18px; font-weight: 600; color: #8b98aa; margin: 0; letter-spacing: .2px; }
+  .phone {
+    width: min(92vw, 420px); aspect-ratio: 1080 / 1920; background: #000;
+    border-radius: 26px; overflow: hidden; border: 1px solid #1f2a36;
+    box-shadow: 0 24px 70px rgba(0,0,0,.65);
+  }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+  .meta { display: flex; gap: 14px; align-items: center; font-size: 13px; color: #5c6b7e; }
+  .meta b { color: #8b98aa; font-weight: 500; }
+  a { color: #3be0a8; text-decoration: none; }
+</style>
+</head>
+<body>
+  <h1>ChatGPT Ads — বাংলাদেশ থেকেও</h1>
+  <div class="phone">
+    <video id="v" src="/video" controls playsinline preload="metadata"></video>
+  </div>
+  <div class="meta">
+    <span><b>দৈর্ঘ্য</b> 25.57 সে.</span>
+    <span><b>সাইজ</b> 1080×1920 · 60 fps</span>
+    <a href="/video" download="chatgpt-ads.mp4">ডাউনলোড</a>
+  </div>
+  <script>
+    const v = document.getElementById('v')
+    v.addEventListener('loadedmetadata', () => {
+      document.querySelector('.meta span').innerHTML = '<b>দৈর্ঘ্য</b> ' + v.duration.toFixed(2) + ' সে.'
+    })
+  </script>
+</body>
+</html>
