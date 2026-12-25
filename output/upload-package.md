@@ -121,3 +121,15 @@ lens flare, rainbow colors
 
 - টাইটেল বা থাম্বনেইল ভিউ বাড়ানোর নিশ্চয়তা দেয় না — কিছুই দেয় না।
 - "সবার আগে বাংলায়" — এই দাবি করা যায় না, তাই কোথাও লিখিনি।
+
+## ৮. ট্যাগ (৩৫০ / ৫০০ অক্ষর)
+
+```
+chatgpt ads,chatgpt ads bangla,চ্যাটজিপিটি বিজ্ঞাপন,chatgpt ads bangladesh,bangladesh chatgpt ads,ads manager bangla,অ্যাডস ম্যানেজার,openai ads,chatgpt advertising,chatgpt ads tutorial bangla,chatgpt ads cost,sponsored chatgpt,chatgpt ads review,ডিজিটাল মার্কেটিং বাংলা,ছোট ব্যবসা মার্কেটিং,ai advertising bangla,chatgpt ads 2026,বাংলায় চ্যাটজিপিটি
+```
+
+সবচেয়ে জরুরি ৫টা আগে রাখা হয়েছে: `chatgpt ads` · `chatgpt ads bangla` · `চ্যাটজিপিটি বিজ্ঞাপন` · `chatgpt ads bangladesh` · `ads manager bangla`
+
+**ট্যাগে যা দেবেন না:** `facebook ads`, `meta ads`, `google ads`, `freelancing`, `online income`, `hsc`, `viral` — ভিডিওতে এসব নেই, আর বেমানান ট্যাগ র্যাংকিংয়ে ক্ষতি করে।
+
+**সৎ কথা:** ট্যাগ খুব ছোট ফ্যাক্টর। টাইটেল, প্রথম ফ্রেম আর "Stayed to watch"-ই বেশি জরুরি।
