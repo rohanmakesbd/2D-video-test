@@ -357,11 +357,11 @@ function sceneBudget(t) {
   ctx.beginPath(); ctx.arc(kx, sy + 10, 34, 0, 7); ctx.strokeStyle = C.green; ctx.lineWidth = 4; ctx.stroke()
   // min markers
   text('আপনি ঠিক করবেন', 130, cy + 300, 40, { color: C.text, weight: 500 })
-  text('খরচ হয় দেখানোর পর', 130, cy + 366, 34, { color: C.dim, weight: 500 })
+  text('অ্যাকাউন্ট খুলতে আগে টাকা লাগে না', 130, cy + 366, 34, { color: C.dim, weight: 500 })
   bar(130, cy + 410, 820, 2, '#232E3A', 0)
   ctx.beginPath(); ctx.arc(178, cy + 495, 40, 0, 7); ctx.fillStyle = 'rgba(240,180,41,0.14)'; ctx.fill()
   text('৳', 178, cy + 512, 46, { color: C.amber, weight: 700, align: 'center' })
-  para('যতবার বিজ্ঞাপন দেখা হবে, ততবার খরচ', 250, cy + 488, 660, 40, 50, { color: C.text, weight: 500 })
+  para('খরচ চলে নিজের বাজেট অনুযায়ী', 250, cy + 488, 660, 40, 50, { color: C.text, weight: 500 })
   ctx.globalAlpha = 1
 
   const ba = fadeIn(t, 2.0, 0.5)
